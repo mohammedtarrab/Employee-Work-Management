@@ -1,0 +1,60 @@
+<div class="header">
+  <h4>{{ accessTranslation + '.attendance-types' | translate }}</h4>
+  <div class="btns">
+    <button mat-stroked-button color="gray" (click)="overTime.closeEditMode()">
+      <mat-icon svgIcon="close"></mat-icon>
+    </button>
+    <button mat-stroked-button color="save" [disabled]="attendanceTypesForm.invalid" (click)="save()">
+      <mat-icon svgIcon="save"></mat-icon>
+    </button>
+  </div>
+</div>
+
+<div
+  class="entry-content entry-grid-edit"
+  [formGroup]="attendanceTypesForm"
+  [ngStyle]="{ 'min-height': attendanceTypes().controls?.length ? '4rem' : '' }"
+  style="margin-top: 0.5rem">
+  <ng-container formArrayName="attendanceTypes">
+    <div *ngFor="let type of attendanceTypes().controls; let i = index" [formGroupName]="i">
+      <div class="array-wrapper">
+        <div class="form-wrapper">
+          <mat-form-field type="text" appearance="outline" *ngIf="!type.get('is_default')?.value">
+            <input matInput formControlName="name" autocomplete="off" (keydown)="applyType()" />
+            <span matSuffix class="suffix-del" *ngIf="!type.get('is_default')?.value">
+              <button
+                mat-icon-button
+                type="button"
+                matTooltipPosition="above"
+                [matTooltip]="type.get('is_used')?.value ? ('prevent-delete' | translate) : null"
+                [ngClass]="{ 'custom-disabled-button': type.get('is_used')?.value }"
+                (click)="deleteAttendanceType(type, i)">
+                <mat-icon svgIcon="delete"></mat-icon>
+              </button>
+            </span>
+            <mat-error>
+              <app-error-viewer [control]="getControl(i, 'name')" [maxLength]="50"></app-error-viewer>
+            </mat-error>
+          </mat-form-field>
+          <span *ngIf="type.get('is_default')?.value"> {{ type.get('name')?.value }} </span>
+        </div>
+        <div class="checkbox">
+          <mat-checkbox
+            *ngIf="!type.get('is_default')?.value"
+            formControlName="is_holiday"
+            color="primary"
+            matTooltipPosition="above"
+            [matTooltip]="type.get('is_used')?.value ? ('prevent-delete' | translate) : null"
+            [ngClass]="{ 'custom-disabled-button': type.get('is_used')?.value }"
+            [disableRipple]="type.get('is_used')?.value"
+            (click)="preventCheckBox($event, type, i)">
+            <span class="mat-body-2 check-box">{{ accessTranslation + '.is-holiday' | translate }}</span>
+          </mat-checkbox>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>
+<button mat-stroked-button color="save" (click)="addAttendanceType()" [disabled]="attendanceTypesForm.invalid">
+  <mat-icon svgIcon="add"></mat-icon>
+</button>

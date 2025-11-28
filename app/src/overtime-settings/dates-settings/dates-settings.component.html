@@ -1,0 +1,52 @@
+<mat-card class="card-wrapper">
+  <mat-card-title style="width: 100%">{{ translationAccess + '.title' | translate }}</mat-card-title>
+
+  <p class="mat-body-2 error-msg">{{ translationAccess + '.prevent-edit-work-settings' | translate }}</p>
+  <button
+    mat-stroked-button
+    color="yellow"
+    class="card-heading-icon"
+    (click)="enterEditMode()"
+    matTooltipPosition="above"
+    [matTooltip]="!overTime.isTimeManager() ? ('permission-needed' | translate) : null"
+    [ngClass]="{ 'custom-disabled-button': !overTime.isTimeManager() }"
+    *ngIf="!checkOpened()">
+    <mat-icon svgIcon="edit_list"></mat-icon>
+  </button>
+
+  <mat-card-content>
+    <ng-container *ngIf="!checkOpened()">
+      <div class="data-box">
+        <div class="data-row mat-typography">
+          <span class="mat-custom-caption">{{ translationAccess + '.work-start-time' | translate }}</span
+          ><span>{{ overTime.day_start >= 0 ? (overTime.day_start | floatToTime) : '' }}</span>
+        </div>
+        <div class="data-row mat-typography">
+          <span class="mat-custom-caption">{{ translationAccess + '.slot-time' | translate }}</span
+          ><span>{{ ((overTime.slot_time && overTime.slot_time * 60) || '') + ('symbols.minute' | translate) }}</span>
+        </div>
+        <div class="data-row mat-typography">
+          <span class="mat-custom-caption">{{ translationAccess + '.work-step' | translate }}</span>
+          <span>{{ ((overTime.work_step && overTime.work_step * 60) || '') + ('symbols.minute' | translate) }}</span>
+        </div>
+        <div class="data-row mat-typography">
+          <span class="mat-custom-caption">{{ translationAccess + '.attendance-step' | translate }}</span>
+          <span>{{
+            ((overTime.attendance_step && overTime.attendance_step * 60) || '') + ('symbols.minute' | translate)
+          }}</span>
+        </div>
+
+        <div class="data-row mat-typography">
+          <span class="mat-custom-caption">{{ translationAccess + '.month-ends-day' | translate }}</span>
+          <span>{{ (overTime.month_end_day || '') + ('symbols.day' | translate) }}</span>
+        </div>
+
+        <div class="data-row mat-typography">
+          <span class="mat-custom-caption">{{ translationAccess + '.year-ends-month' | translate }}</span>
+          <span>{{ (overTime.year_end_month || '') + ('symbols.month' | translate) }}</span>
+        </div>
+      </div>
+    </ng-container>
+  </mat-card-content>
+  <mat-card-content *ngIf="checkOpened()"> <m4-dates-edit-section></m4-dates-edit-section> </mat-card-content>
+</mat-card>

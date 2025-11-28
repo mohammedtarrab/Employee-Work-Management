@@ -1,0 +1,47 @@
+.action-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin: 20px auto;
+}
+
+.card {
+  background-color: var(--white);
+  padding: 1rem;
+  border-radius: var(--borderRadius);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  grid-template-rows: 300px 1fr;
+  column-gap: 1rem;
+  row-gap: 1rem;
+
+  .time-date {
+    grid-column: 1 / 6;
+    grid-row: 1 / 4;
+  }
+
+  .types {
+    grid-column: 6 / 21;
+    grid-row: 1 / 4;
+  }
+
+  .notes {
+    grid-column: 21 / 25;
+    grid-row: 1 / 4;
+  }
+
+  .details {
+    grid-column: 1 / 25;
+    grid-row: 4 / 5;
+  }
+}
+
+.disable-card {
+  pointer-events: none;
+  opacity: 0.5;
+  filter: grayscale(0.5);
+}

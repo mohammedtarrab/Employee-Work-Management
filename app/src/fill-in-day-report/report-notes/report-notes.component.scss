@@ -1,0 +1,15 @@
+::ng-deep .card-wrapper .custom-textarea .mat-form-field-outline {
+  background-color: #eaebea !important;
+}
+.card-wrapper {
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+}
+.mat-body-1 {
+  font-weight: 700;
+  color: var(--headline-color);
+}
+textarea {
+  width: 100% !important;
+}

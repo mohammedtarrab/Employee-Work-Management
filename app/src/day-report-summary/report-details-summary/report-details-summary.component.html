@@ -1,0 +1,56 @@
+<div class="wrapper">
+  <p class="mat-body-1 card-title">
+    {{ accessTranslation + '.report-details' | translate }}
+  </p>
+  <div class="mat-display-2">
+    <span>{{ accessTranslation + '.attendance-status' | translate }}</span>
+    <span>
+      {{ dayReport.report_types.attendance_status.name }}
+    </span>
+  </div>
+  <div class="mat-display-2 business-trip">
+    <span>{{ accessTranslation + '.business-trip' | translate }}</span>
+    <span *ngIf="reportTypes.near_prefecture_trip" class="item">
+      {{ accessTranslation + '.type-of-trip.near-trip' | translate }}
+    </span>
+    <span *ngIf="reportTypes.same_prefecture_trip" class="item">
+      {{ accessTranslation + '.type-of-trip.same-trip' | translate }}
+    </span>
+    <span *ngIf="reportTypes.far_prefecture_trip" class="item">
+      {{ accessTranslation + '.type-of-trip.far-trip' | translate }}
+    </span>
+
+    <span *ngIf="!checkIfHaveTrips()" class="item"> - </span>
+  </div>
+  <div class="mat-display-2">
+    <span> {{ accessTranslation + '.leave-come-directly' | translate }}</span>
+    <span *ngIf="reportTypes.leave_directly === 1" class="item">
+      {{ accessTranslation + '.leave-directly' | translate }}
+    </span>
+    <span *ngIf="reportTypes.come_directly === 1" class="item">
+      {{ accessTranslation + '.come-directly' | translate }}
+    </span>
+    <span *ngIf="!checkIfHaveValues()" class="item"> - </span>
+  </div>
+  <div class="mat-display-2">
+    <span> {{ accessTranslation + '.meetings-count' | translate }}</span>
+    <span class="item">
+      {{ reportTypes.private_meetings || 0 }}
+    </span>
+  </div>
+  <div class="mat-display-2">
+    <span> {{ accessTranslation + '.special-work-count' | translate }}</span>
+    <span class="item">
+      {{ reportTypes.special_tasks || 0 }}
+    </span>
+  </div>
+  <div class="mat-display-2">
+    <span>{{ accessTranslation + '.day-type' | translate }}</span>
+    <span> {{ dayReport.workInstruction?.dayType?.name }} </span>
+  </div>
+  <div class="mat-display-2" style="border-bottom: none">
+    <span>{{ accessTranslation + '.night-shift' | translate }}</span>
+    <span *ngIf="reportTypes.night_shift_allowance">{{ accessTranslation + '.night-shift' | translate }}</span>
+    <span *ngIf="!reportTypes.night_shift_allowance">-</span>
+  </div>
+</div>

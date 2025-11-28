@@ -1,0 +1,44 @@
+<div class="wrapper">
+  <p class="mat-body-1 card-title">
+    {{ accessTranslation + '.entry-details' | translate }}
+  </p>
+  <div>
+    <section class="section-top">
+      <div class="left">
+        <div class="mat-display-2">
+          <span>{{ accessTranslation + '.total-working-hours' | translate }}</span>
+          <span>
+            {{ dayReport.total_working | floatToTime }}
+          </span>
+        </div>
+      </div>
+      <div class="right">
+        <table class="entries-table">
+          <thead>
+            <th class="green">{{ accessTranslation + '.entry-title' | translate }}</th>
+            <th class="green">{{ accessTranslation + '.time-required' | translate }}</th>
+          </thead>
+          <tbody>
+            <tr *ngIf="dayReport?.report_entries?.entries?.length === 0" class="no-entries-msg">
+              {{
+                accessTranslation + '.no-entries' | translate
+              }}
+            </tr>
+            <tr *ngFor="let entry of config?.entries">
+              <td class="mat-body-2 et">{{ entry.name }}</td>
+              <td class="mat-body-2 tr">
+                {{ (entry.starts_at | floatToTime) + '~' + (entry.ends_at | floatToTime) }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <app-entry-timeline
+      [dayTimeLineConfig]="dayTimeLineConfig"
+      [settingOptions]="settingOptions"
+      [dayTypes]="dayTypes"
+      [dayReport]="dayReport">
+    </app-entry-timeline>
+  </div>
+</div>

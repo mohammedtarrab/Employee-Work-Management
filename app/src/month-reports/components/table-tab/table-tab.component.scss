@@ -1,0 +1,40 @@
+:host {
+  height: 100%;
+}
+
+.grid-style {
+  width: 100%;
+  height: 86%;
+}
+
+.search-btn {
+  margin-left: auto;
+}
+.d-flex-month {
+  display: flex;
+  column-gap: 1em;
+  align-items: center;
+  .header-label {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.footerGrid {
+  width: 100%;
+  border-top: 3px solid var(--primaryColor);
+  margin-top: 4px;
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+
+  padding: 5px 0px;
+
+  .h3 {
+    color: var(--headColor);
+  }
+}
+.tail {
+  font-size: 2rem;
+  margin-left: 1.5rem;
+  color: var(--accentColor);
+}

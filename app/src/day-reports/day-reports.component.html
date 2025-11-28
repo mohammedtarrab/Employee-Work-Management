@@ -1,0 +1,105 @@
+<div class="dayReports">
+  <div class="datePickerDay">
+    <app-datepicker
+      [month]="false"
+      [day]="false"
+      (newDate)="onYearChange($event)"
+      [dateQuery]="dateQuery"></app-datepicker>
+    <app-month-slider
+      [dayEndMonth]="dateData?.monthEnd"
+      [dayStartMonth]="dateData?.monthStart"
+      (newMonth)="onMonthChange($event)"></app-month-slider>
+  </div>
+  <ul class="weekdays">
+    <li class="day-name" *ngFor="let day of weekDays">
+      {{ translationAccess + '.' + day | translate }}
+    </li>
+  </ul>
+  <ul class="days-grid h-100">
+    <li
+      class="day-cell"
+      *ngFor="let rep of actual; let i = index"
+      [ngClass]="{ lastDayWithoutDeparture: indexLastDay === i }">
+      <div
+        class="day-content"
+        [ngClass]="{
+          bordered: rep.isToday && !rep.outOfMonth,
+          disabled: rep.outOfMonth,
+          'not-completed': rep.report.id && rep.report.is_real_save === 0,
+          completed: rep.report.is_real_save == 1,
+          'no-day-report': rep.report.id && rep.report.is_real_save == null,
+          lastDayWithoutDeparture: indexLastDay === i
+        }"
+        (click)="handleDateClick(rep.report)">
+        <span
+          class="corner"
+          [matTooltip]="
+            (rep.report.id && rep.report.is_real_save === 0
+              ? ('tooltip.not-completed' | translate) + ((indexLastDay === i ? 'tooltip.departure' : '') | translate)
+              : rep.report.is_real_save == 1
+                ? 'tooltip.completed'
+                : rep.report.id && rep.report.is_real_save == null
+                  ? 'tooltip.no-day-report'
+                  : ''
+            ) | translate
+          "
+          [style.--corner-color]="
+            rep.report.id && rep.report.is_real_save === 0
+              ? '#dc3545'
+              : rep.report.is_real_save == 1
+                ? '#23c0a3'
+                : rep.report.id && rep.report.is_real_save == null
+                  ? '#ffe600'
+                  : 'transparent'
+          "></span>
+        <div class="day-number" [ngClass]="{ today: rep.isToday && !rep.outOfMonth }">
+          <span *ngIf="rep.monthNumber" class="day-sign">{{
+            rep.monthNumber + (translationAccess + '.month' | translate)
+          }}</span>
+          <span class="day-sign"> {{ rep.dayNumber + (translationAccess + '.day' | translate) }}</span>
+        </div>
+        <div
+          class="day-details"
+          *ngIf="rep.report?.is_real_save === null && rep.report.workInstruction"
+          [style.backgroundColor]="rep.report.dayType?.color">
+          {{ rep.report.dayType?.name }}
+          <br />
+          {{ rep.report.workInstruction?.starts_at | floatToTime }} ~
+          {{ rep.report.workInstruction?.ends_at | floatToTime }}
+        </div>
+        <div
+          class="day-details"
+          *ngIf="rep.report.is_real_save === 1"
+          [style.backgroundColor]="rep.report.dayType?.color">
+          <span style="color: var(--white); font-weight: 200">
+            {{ translationAccess + '.type' | translate }}:
+            {{ rep.report?.attendance_status?.name }}
+          </span>
+          <span *ngIf="!rep.report?.attendance_status">{{ rep.report.dayType?.name }}</span>
+          <br />
+          <span>
+            {{ translationAccess + '.working-hours' | translate }}:
+            {{ rep.report?.total_working + (translationAccess + '.hours' | translate) }}
+          </span>
+        </div>
+        <!-- Report Not Completed Yet -->
+
+        <div
+          class="day-details"
+          [ngStyle]="{ background: rep.report?.dayType?.color }"
+          *ngIf="rep.report.is_real_save === 0">
+          <!-- <span *ngIf="rep.report?.attendance_status" style="color: var(--white); font-weight: 200">
+            {{ translationAccess + '.type' | translate }}:
+            {{ rep.report?.attendance_status?.name }}
+          </span> -->
+          <span>{{ rep.report.dayType?.name }}</span>
+          <br />
+          <span>
+            {{ translationAccess + '.working-hours' | translate }}:
+            {{ rep.report?.total_working + (translationAccess + '.hours' | translate) }}
+          </span>
+        </div>
+      </div>
+    </li>
+  </ul>
+</div>

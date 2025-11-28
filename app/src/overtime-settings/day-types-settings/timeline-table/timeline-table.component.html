@@ -1,0 +1,80 @@
+<div class="timeline-table-container">
+  <div class="timeline-table-row">
+    <div class="mat-custom-caption">{{ translationAccess + '.name-id' | translate }}</div>
+    <div class="mat-custom-caption">{{ translationAccess + '.work-type' | translate }}</div>
+    <div class="mat-custom-caption">{{ translationAccess + '.title-text' | translate }}</div>
+    <div class="mat-custom-caption">{{ translationAccess + '.start' | translate }}</div>
+    <div class="mat-custom-caption">{{ translationAccess + '.end' | translate }}</div>
+  </div>
+  <div class="grid-border-btm"></div>
+  <div class="timeline-table-content" #tableTimeLine>
+    <div class="timeline-table-row" *ngFor="let type of getWorkTimeTypes(); let i = index">
+      <button mat-icon-button *ngIf="checkIfCanOpen()" (click)="deleteWork(i)">
+        <mat-icon svgIcon="delete"></mat-icon>
+      </button>
+      <button mat-icon-button class="edit-work-time" (click)="editWorkTimeType(i)" *ngIf="checkIfCanOpen()">
+        <mat-icon svgIcon="edit_list"></mat-icon>
+      </button>
+
+      <div>{{ getContValue(type, 'name_id') }}</div>
+      <div>{{ getWorkType(getContValue(type, 'work_type')) | translate }}</div>
+      <div>{{ getContValue(type, 'title') }}</div>
+      <div>{{ getContValue(type, 'starts_at') | floatToTime }}</div>
+      <div>{{ getContValue(type, 'ends_at') | floatToTime }}</div>
+    </div>
+  </div>
+  <div class="timeline-table-row">
+    <button mat-stroked-button color="save" class="add-work-time" *ngIf="checkIfCanOpen()" (click)="addWorkTimeType()">
+      <mat-icon svgIcon="add"></mat-icon>
+    </button>
+  </div>
+
+  <div class="edit-nav-section">
+    <button
+      mat-stroked-button
+      color="yellow"
+      class="card-heading-icon"
+      *ngIf="!checkIfCanOpen()"
+      (click)="openEdit()"
+      matTooltipPosition="above"
+      [matTooltip]="!overTime.isTimeManager() ? ('permission-needed' | translate) : null"
+      [ngClass]="{ 'custom-disabled-button': !overTime.isTimeManager() }">
+      <mat-icon svgIcon="edit_list"></mat-icon>
+    </button>
+    <button
+      mat-stroked-button
+      color="save"
+      class="card-heading-icon"
+      *ngIf="checkIfCanOpen()"
+      (click)="saveDayType()"
+      [disabled]="timelineForm.invalid">
+      <mat-icon svgIcon="save"></mat-icon>
+    </button>
+    <button
+      mat-stroked-button
+      color="red"
+      class="card-heading-icon"
+      *ngIf="!checkIfCanOpen() || isNewDay()"
+      (click)="deleteDayType()"
+      matTooltipPosition="above"
+      [matTooltip]="
+        !overTime.isTimeManager()
+          ? ('permission-needed' | translate)
+          : timelineForm?.get('is_used')?.value
+          ? ('prevent-delete' | translate)
+          : ''
+      "
+      [ngClass]="{ 'custom-disabled-button': !overTime.isTimeManager() || timelineForm?.get('is_used')?.value }">
+      <mat-icon svgIcon="delete_bin"></mat-icon>
+    </button>
+
+    <button
+      mat-stroked-button
+      color="gray"
+      class="card-heading-icon"
+      *ngIf="checkIfCanOpen() && !isNewDay()"
+      (click)="close()">
+      <mat-icon svgIcon="close"></mat-icon>
+    </button>
+  </div>
+</div>

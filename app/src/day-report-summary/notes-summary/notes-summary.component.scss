@@ -1,0 +1,21 @@
+@import '../date-time-summary/date-time-summary.component.scss';
+
+.text {
+  width: 100%;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.text-ch {
+  word-break: break-word;
+}
+
+.mat-display-2 {
+  display: inline;
+  border-bottom: unset;
+  padding: 0;
+}
+
+.wrapper {
+  row-gap: 1rem;
+}

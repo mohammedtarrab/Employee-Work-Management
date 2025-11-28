@@ -1,0 +1,11 @@
+<ng-container>
+  <div class="header">
+    <h4>{{ accessTranslation + '.projects' | translate }}</h4>
+  </div>
+  <div class="body">
+    <div class="project" *ngFor="let project of getProjects()">
+      <span [style.--color]="project.color" class="color"></span>
+      <span>{{ project.name }}</span>
+    </div>
+  </div>
+</ng-container>

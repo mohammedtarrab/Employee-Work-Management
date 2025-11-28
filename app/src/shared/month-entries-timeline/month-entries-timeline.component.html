@@ -1,0 +1,73 @@
+<div class="grid-container">
+  <div class="grid" [style]="{ 'grid-template-rows': '40px repeat(' + (+finalArr.length + 1) + ', 2.1875rem)' }">
+    <h4 class="total-menu mat-caption">{{ accessTranslation + '.total-working-hours' | translate }}</h4>
+    <div class="h-w">
+      <div
+        class="hours"
+        *ngFor="let c of columns; let i = index"
+        [style]="{
+          'grid-column': (i + 2) * 2 + '/ span 2'
+        }">
+        {{ c }}
+      </div>
+    </div>
+    <div class="gr-flow" [style]="{ 'grid-row': '1 / span ' + (finalArr.length + 3) }">
+      <div
+        class="grid-lines-wrapper"
+        [style]="{
+          'grid-row': '1 / span ' + (finalArr.length + 3),
+          display: 'inherit',
+          'grid-template-columns': 'inherit'
+        }">
+        <div
+          class="grid-lines"
+          *ngFor="let c of hours; let i = index"
+          [style]="{
+            'grid-column': i + 1 + '/ span 1',
+            display: 'inherit',
+            border: '1px rgba(0, 0, 0, 0.16) ' + (i % 2 === 0 ? 'solid ' : 'dashed'),
+            'grid-row': '1 / span ' + (finalArr.length + 3)
+          }"></div>
+      </div>
+
+      <div
+        *ngFor="let r of finalArr; let i = index"
+        [style]="{ 'grid-row': i + 2 + '/ span 1', 'align-self': 'center', 'margin-right': '1.5rem' }">
+        {{ r.total_hours | floatToTime }}
+      </div>
+
+      <div
+        *ngFor="let r of finalArr; let i = index"
+        class="mat-body-1"
+        [style]="{ 'grid-column': '1 / 4', 'grid-row': i + 2 + '/ span 1', 'align-self': 'center' }">
+        {{ r.day + ' ' + ('week.' + weekDays[(r.week_day.index + 6) % 7] | translate) }}
+      </div>
+
+      <div
+        class="entries-wrapper"
+        *ngFor="let r of finalArr; let i = index"
+        [style]="{
+          'grid-row': i + 2 + '/ span 1'
+        }">
+        <span
+          class="entries"
+          matTooltipPosition="above"
+          [matTooltip]="
+            entry.name + ' (' + (entry.starts_at | floatToTime) + ' ~ ' + (entry.ends_at | floatToTime) + ')'
+          "
+          *ngFor="let entry of r.all_entries; let i = index"
+          [style]="{
+            'grid-row': '1 / 2',
+            'grid-column':
+              round(entry.starts_at - overtime.day_start) * 2 +
+              1 +
+              '/ span ' +
+              round(entry.ends_at - entry.starts_at) * 2,
+            'background-color': entry.color ? entry.color : 'red'
+          }">
+          {{ entry.name }}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,33 @@
+<div class="wrapper" *ngIf="dayReport">
+  <!-- <section class="header-section"> -->
+  <!-- <button mat-stroked-button color="back" (click)="back()"> -->
+  <!-- <mat-icon svgIcon="back"></mat-icon> -->
+  <!-- </button> -->
+  <!-- <h4 class="mat-subheading-1">24/November . {{ accessTranslation + '.day-report' | translate }}</h4> -->
+  <!-- </section> -->
+  <div *ngIf="dayReport.is_signatures" class="signature-msg">
+    <p>{{ accessTranslation + '.month-report-is-either-approved-or-confirmed' | translate }}</p>
+  </div>
+  <section class="cards">
+    <m4-date-time-summary class="card time-date" [dayReport]="dayReport" [fullData]="fullData"></m4-date-time-summary>
+    <m4-report-details-summary class="card report-details" [dayReport]="dayReport"></m4-report-details-summary>
+    <m4-notes-summary class="card notes" [dayReport]="dayReport"></m4-notes-summary>
+    <m4-entry-details-summary class="card entry-details" [dayReport]="dayReport"></m4-entry-details-summary>
+  </section>
+  <div class="actions-buttons">
+    <button mat-stroked-button color="accent" (click)="close()">
+      {{ 'buttons.close' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      class="edit-btn edit-report"
+      (click)="editExistingReport()"
+      [disabled]="dayReport.is_signatures">
+      {{ 'buttons.edit' | translate }}
+    </button>
+  </div>
+</div>
+
+<!-- !Use It To Disable -->
+<!-- [disabled]="form.invalid" -->
+<!-- [color]="form.invalid ? 'accent' : 'primary'"  -->

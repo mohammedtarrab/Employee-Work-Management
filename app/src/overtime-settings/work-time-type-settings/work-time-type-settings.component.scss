@@ -1,0 +1,78 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.error-msg {
+  color: rgb(254, 20, 20);
+  line-height: 1.3em;
+}
+
+.overtime-margin {
+  margin-top: 5px !important;
+}
+
+.work-grid {
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(11, 7.5%);
+  column-gap: 0.3em;
+  row-gap: 1.3em;
+  width: 100%;
+  margin-bottom: 5px;
+  margin-left: 23px;
+  margin-top: 3px;
+  align-items: center;
+
+  div {
+    grid-column: span 2;
+    word-break: break-word;
+  }
+
+  .color-pick {
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    height: 30px;
+    width: 30px;
+    margin: 3px;
+    border-radius: 100%;
+    position: relative;
+  }
+
+  .list-item {
+    display: flex;
+    align-items: center;
+  }
+
+  .pick-color {
+    grid-column: span 1 !important;
+  }
+
+  .delete-btn {
+    position: absolute;
+    grid-row: 1;
+    grid-column: 1;
+    left: -35px;
+    top: 0px;
+  }
+}
+
+.grid-container-details {
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: 200px;
+  min-height: 200px;
+
+  margin-top: 5px;
+  padding-left: 10px;
+}
+
+.grid-container-details ::ng-deep {
+  .mat-form-field {
+    width: 90% !important;
+  }
+}
+.mat-custom-caption {
+  color: var(--m4Head);
+}

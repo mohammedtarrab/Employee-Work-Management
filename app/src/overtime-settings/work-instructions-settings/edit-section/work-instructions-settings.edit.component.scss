@@ -1,0 +1,23 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.dates-form {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+}
+.picker ::ng-deep :is(.mat-form-field) {
+  max-width: unset;
+  display: flex;
+  flex-direction: column;
+}
+.data-row {
+  display: flex;
+  justify-content: space-between;
+  align-content: center;
+  margin: 1rem 0;
+}

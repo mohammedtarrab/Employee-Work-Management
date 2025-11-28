@@ -1,0 +1,54 @@
+:host {
+  height: 100%;
+}
+
+.over-time-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+
+  .m4-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 380px;
+    border-radius: 5px;
+    overflow-y: auto;
+  }
+
+  .dates-settings {
+    @extend .m4-card;
+    grid-column: span 4;
+  }
+
+  .work-instructions-settings {
+    @extend .m4-card;
+    grid-column: span 4;
+  }
+
+  .attendance-types {
+    @extend .m4-card;
+    grid-column: span 4;
+  }
+
+  .breaks {
+    @extend .m4-card;
+    grid-column: span 6;
+  }
+
+  .projects {
+    @extend .m4-card;
+    grid-column: span 6;
+  }
+
+  .work-time-type {
+    @extend .m4-card;
+    grid-column: span 12;
+  }
+
+  .day-types {
+    @extend .m4-card;
+    grid-column: span 12;
+    // height: max-content !important;
+    min-height: 300px !important;
+  }
+}

@@ -1,0 +1,41 @@
+<mat-drawer-container hasBackdrop="true">
+  <mat-drawer #drawer mode="over" position="end">
+    <app-filter-table
+      [drawer]="drawer"
+      [fields]="listOfInputs"
+      [outFilter]="true"
+      [accessTranslation]="accessTranslation"
+      (paginationConfig)="updateFilter($event)"
+      [action]="'week-report'"
+      [gridOptions]="gridOptions">
+    </app-filter-table>
+  </mat-drawer>
+
+  <div class="head">
+    <div class="week-info">
+      <app-datepicker
+        [month]="true"
+        [day]="false"
+        [week]="true"
+        (newDate)="updateDate($event)"
+        [timeSettings]="overTimeSetting"
+        [dateQuery]="showDate"></app-datepicker>
+      <button mat-stroked-button color="primary" class="filter" (click)="drawer.toggle()">
+        <mat-icon svgIcon="filter" class="mr-05 mb-05"></mat-icon>
+        <span>
+          {{ 'filter.title' | translate }}
+        </span>
+      </button>
+    </div>
+  </div>
+  <ag-grid-angular
+    class="ag-theme-balham week-list"
+    [suppressPaginationPanel]="true"
+    [gridOptions]="gridOptions"
+    [rowHeight]="50">
+  </ag-grid-angular>
+  <app-grid-paginate
+    [paginationConfig]="paginationConfig"
+    [gridOptions]="gridOptions"
+    (newData)="updatePage($event)"></app-grid-paginate>
+</mat-drawer-container>

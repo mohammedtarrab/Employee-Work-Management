@@ -1,0 +1,13 @@
+@import '../date-time-summary/date-time-summary.component.scss';
+.wrapper {
+  row-gap: 1rem !important;
+}
+span.item {
+  grid-column: 2/3 !important;
+  color: var(--accentColor) !important;
+  font-weight: 500 !important;
+}
+.take-row {
+  grid-column: 1/3 !important;
+  color: var(--m4Head) !important;
+}

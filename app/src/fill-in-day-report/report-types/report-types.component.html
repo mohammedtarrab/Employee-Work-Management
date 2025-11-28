@@ -1,0 +1,95 @@
+<div class="card-wrapper mat-typography">
+  <p class="mat-body-1 card-title">{{ translationAccess + '.report-details' | translate }}</p>
+  <div class="container" [formGroup]="detailsForm">
+    <div class="grid">
+      <div class="holiday-part single-grid g1">
+        <span class="mat-display-2">
+          {{ translationAccess + '.attendance-status' | translate }}
+        </span>
+        <div class="group-wrapper">
+          <mat-form-field class="group-wrapper" color="primary" appearance="outline">
+            <mat-select formControlName="attendance_status">
+              <mat-option *ngFor="let type of attendanceTypes" [value]="type.id">
+                {{ type.name }}
+              </mat-option>
+            </mat-select>
+            <mat-error>
+              <app-error-viewer [control]="detailsForm.get('attendance_status')"></app-error-viewer>
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <div class="group-wrapper">
+          <span class="mat-display-2">
+            {{ translationAccess + '.day-type' | translate }}
+          </span>
+          <mat-form-field class="group-wrapper" color="primary" appearance="outline">
+            <mat-select formControlName="day_type_id">
+              <mat-option *ngFor="let type of dayTypes" [value]="type.id">
+                {{ type.name }}
+              </mat-option>
+            </mat-select>
+            <mat-error>
+              <app-error-viewer [control]="detailsForm.get('day_type_id')"></app-error-viewer>
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="day-type-section single-grid g2">
+        <span class="mat-display-2">
+          {{ translationAccess + '.meetings-count' | translate }}
+        </span>
+        <mat-form-field class="group-wrapper" color="primary" appearance="outline">
+          <mat-select formControlName="private_meetings">
+            <mat-option *ngFor="let count of [0, 1, 2, 3]" [value]="count">
+              {{ count }}
+            </mat-option>
+          </mat-select>
+          <mat-error>
+            <app-error-viewer [control]="detailsForm.get('private_meetings')"></app-error-viewer>
+          </mat-error>
+        </mat-form-field>
+        <span class="mat-display-2">
+          {{ translationAccess + '.special-work-count' | translate }}
+        </span>
+        <mat-form-field class="group-wrapper" color="primary" appearance="outline">
+          <mat-select formControlName="special_tasks">
+            <mat-option *ngFor="let count of [0, 1, 2, 3]" [value]="count">
+              {{ count }}
+            </mat-option>
+          </mat-select>
+          <mat-error>
+            <app-error-viewer [control]="detailsForm.get('special_tasks')"></app-error-viewer>
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="business-part single-grid g3">
+        <span class="mat-display-2">
+          {{ translationAccess + '.business-trip' | translate }}
+        </span>
+        <div class="group-wrapper">
+          <mat-checkbox *ngFor="let type of typesOfBusinessTrip" [formControlName]="type.control" color="primary">
+            <span class="mat-body-2">{{ translationAccess + '.type-of-trip' + type.translation | translate }}</span>
+          </mat-checkbox>
+        </div>
+        <span class="mat-display-2">
+          {{ translationAccess + '.leave-come-directly' | translate }}
+        </span>
+        <div class="group-wrapper">
+          <mat-checkbox *ngFor="let type of comingTypes" [formControlName]="type.control" color="primary">
+            <span class="mat-body-2 check-box">{{ translationAccess + type.translation | translate }}</span>
+          </mat-checkbox>
+        </div>
+      </div>
+      <div class="night-shift-allownce g4">
+        <span class="mat-display-2">
+          {{ translationAccess + '.night-shift' | translate }}
+        </span>
+        <div class="group-wrapper" style="margin-top: 15px">
+          <mat-checkbox class="g4" formControlName="night_shift_allowance" color="primary">
+            <span class="mat-body-2 check-box">{{ translationAccess + '.night-shift' | translate }}</span>
+          </mat-checkbox>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

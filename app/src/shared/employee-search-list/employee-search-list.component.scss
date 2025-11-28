@@ -1,0 +1,33 @@
+:host {
+  display: block;
+}
+::ng-deep {
+  .mat-option-text {
+    font-size: 14px !important;
+  }
+}
+
+.wrapper {
+  height: 100%;
+  overflow-y: scroll;
+}
+.spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.list {
+  ::ng-deep {
+    .mat-option-text {
+      display: flex;
+      align-items: center;
+      column-gap: 0.5rem;
+    }
+  }
+  img {
+    --s: 2.1875rem;
+    width: var(--s);
+    height: var(--s);
+    border-radius: 100%;
+  }
+}

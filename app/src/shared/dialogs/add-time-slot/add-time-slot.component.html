@@ -1,0 +1,62 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true">
+</app-custom-dialog>
+
+<div class="">
+  <ng-template #headerTemplate>
+    <p *ngIf="data.timeSlotIndex === null">{{ translationAccess + '.enter-work-time-type-details' | translate }}</p>
+    <p *ngIf="data.timeSlotIndex !== null">{{ translationAccess + '.edit-work-time-type-details' | translate }}</p>
+  </ng-template>
+
+  <ng-template #section>
+    <div [formGroup]="timeSlotForm" class="form-wr">
+      <mat-form-field appearance="outline" class="mb-3">
+        <mat-label>{{ translationAccess + '.slot-title' | translate }}</mat-label>
+        <mat-select formControlName="work_time_type_id" panelClass="dropDown-overlay">
+          <mat-option *ngFor="let workTimeType of workTimeTypes" [value]="workTimeType.id">
+            {{ workTimeType.title }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <app-time-picker-drop
+        class="picker"
+        [valueControl]="getControl('starts_at')"
+        [endControl]="getControl('ends_at')"
+        [min]="getStartDay()"
+        [max]="getEndDay()"
+        [slot]="getSlot()"
+        [fieldName]="translationAccess + '.from'">
+      </app-time-picker-drop>
+      <app-time-picker-drop
+        class="picker"
+        [valueControl]="getControl('ends_at')"
+        [startControl]="getControl('starts_at')"
+        [min]="getStartDay()"
+        [max]="getEndDay()"
+        [slot]="getSlot()"
+        [fieldName]="translationAccess + '.to'">
+      </app-time-picker-drop>
+      <span *ngIf="getControl('starts_at').value && getControl('ends_at').value">
+        <span
+          class="warning-message"
+          *ngIf="showIsUsed && getControl('starts_at').value <= getControl('ends_at').value">
+          {{ 'input-validation.range-is-used' | translate }}
+        </span>
+      </span>
+    </div>
+  </ng-template>
+
+  <ng-template #footerTemplate>
+    <button mat-stroked-button color="accent" (click)="closeDialog()">{{ 'buttons.cancel' | translate }}</button>
+    <button
+      mat-stroked-button
+      [color]="'primary'"
+      [disabled]="timeSlotForm.invalid || showIsUsed"
+      (click)="saveTimeSlot()">
+      {{ 'buttons.save' | translate }}
+    </button>
+  </ng-template>
+</div>

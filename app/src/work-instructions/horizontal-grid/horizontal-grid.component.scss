@@ -1,0 +1,101 @@
+:host {
+  height: 100%;
+  app-grid-paginate {
+    background-color: transparent;
+  }
+}
+
+.grid-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+
+  .grid-form {
+    height: 100%;
+  }
+
+  .edit-row {
+    display: grid;
+
+    grid-template-columns: repeat(10, 1fr);
+
+    .edit-cell {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin-right: 5px;
+
+      .edit-time {
+        display: flex;
+
+        align-items: center;
+        // flex-direction: row;
+      }
+
+      input {
+        width: calc(50%);
+        border: 1px solid var(--primaryColor);
+        outline: none;
+      }
+    }
+  }
+}
+
+footer {
+  margin-top: 4px;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  // justify-content: space-between;
+}
+
+.edit-wi-btn {
+  width: 100%;
+  grid-column: 1/9;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  justify-content: center;
+  // padding-left: 15%;
+  align-items: center;
+  // padding-top: 15px;
+}
+
+::ng-deep m4-work-instructions-grid {
+  .ag-header-cell {
+    border-right: 0 !important;
+  }
+
+  .ag-header-cell-label {
+    justify-content: center !important;
+  }
+
+  .ag-center-cols-clipper > div {
+    border-left: 1px #707070 solid !important;
+  }
+
+  .ag-theme-balham .ag-pinned-left-header {
+    border-right: 1px #707070 solid !important;
+    margin: 0px 1px;
+  }
+
+  .ag-theme-balham .ag-row {
+    margin-left: 0px !important;
+  }
+
+  .ag-floating-bottom {
+    height: 200px !important;
+  }
+
+  .ag-floating-bottom-container {
+    .ag-row {
+      height: 100% !important;
+    }
+  }
+
+  .ag-pinned-left-floating-bottom {
+    .ag-row {
+      height: 100% !important;
+    }
+  }
+}

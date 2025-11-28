@@ -1,0 +1,71 @@
+<div class="header">
+  <h4>{{ accessTranslation + '.breaks' | translate }}</h4>
+  <div class="btns">
+    <button mat-stroked-button color="gray" (click)="overTime.closeEditMode()">
+      <mat-icon svgIcon="close"></mat-icon>
+    </button>
+    <button mat-stroked-button color="save" [disabled]="breaksForm.invalid" (click)="save()">
+      <mat-icon svgIcon="save"></mat-icon>
+    </button>
+  </div>
+</div>
+
+<div
+  #entryWrapper
+  class="entry-content entry-grid-edit"
+  [formGroup]="breaksForm"
+  [ngStyle]="{ 'min-height': breaks().controls?.length ? '4rem' : '' }"
+  style="margin-top: 0.5rem">
+  <ng-container formArrayName="breakTypes">
+    <div *ngFor="let break of breaks().controls; let i = index" [formGroupName]="i">
+      <div class="form-wrapper">
+        <app-color-picker [colorControl]="break.get('color')"></app-color-picker>
+        <div class="data-fields">
+          <mat-form-field type="text" appearance="outline" class="break-name">
+            <input matInput formControlName="name" autocomplete="off" (keydown)="applyType()" />
+            <mat-error>
+              <app-error-viewer [control]="getControl(i, 'name')" [maxLength]="50"></app-error-viewer>
+            </mat-error>
+          </mat-form-field>
+
+          <app-time-picker-drop
+            [resetControl]="true"
+            [endControl]="getControl(i, 'end_time')"
+            [fullWidth]="true"
+            class="picker"
+            [min]="overTime.day_start"
+            [max]="overTime.day_end"
+            [slot]="overTime.slot_time"
+            [fieldName]="accessTranslation + '.default-start-time'"
+            [valueControl]="getControl(i, 'start_time')"
+            [range]="true"></app-time-picker-drop>
+
+          <app-time-picker-drop
+            [resetControl]="true"
+            [startControl]="getControl(i, 'start_time')"
+            [fullWidth]="true"
+            class="picker"
+            [min]="overTime.day_start"
+            [max]="overTime.day_end"
+            [slot]="overTime.slot_time"
+            [fieldName]="accessTranslation + '.default-end-time'"
+            [valueControl]="getControl(i, 'end_time')"
+            [range]="true"></app-time-picker-drop>
+        </div>
+
+        <button
+          mat-icon-button
+          type="button"
+          matTooltipPosition="above"
+          [matTooltip]="break.get('is_used')?.value ? ('prevent-delete' | translate) : null"
+          [ngClass]="{ 'custom-disabled-button': break.get('is_used')?.value }"
+          (click)="deleteBreak(break, i)">
+          <mat-icon svgIcon="delete"></mat-icon>
+        </button>
+      </div>
+    </div>
+  </ng-container>
+</div>
+<button mat-stroked-button color="save" (click)="addBreak()" [disabled]="breaksForm.invalid">
+  <mat-icon svgIcon="add"></mat-icon>
+</button>

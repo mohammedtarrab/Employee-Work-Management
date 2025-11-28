@@ -1,0 +1,29 @@
+.form-wr {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 1rem 0;
+}
+.picker ::ng-deep :is(.mat-form-field) {
+  display: flex;
+  max-width: unset !important;
+  flex-direction: column;
+}
+.warning-message {
+  color: var(--statusRed);
+  padding: 0 0.2rem;
+  font-size: 12px;
+  position: relative;
+  // &::before {
+  //   content: '';
+  //   height: 6px;
+  //   width: 6px;
+  //   background: var(--statusRed);
+  //   position: absolute;
+  //   display: block;
+  //   left: -10px;
+  //   border-radius: 50%;
+  //   top: 50%;
+  //   transform: translateY(-30%);
+  // }
+}

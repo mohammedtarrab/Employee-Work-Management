@@ -1,0 +1,17 @@
+@import '../work-time-type-settings.component.scss';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.plus-btn {
+  position: relative;
+  left: 92%;
+}
+
+.fit-tooltip{
+  width: 25px; height: 25px;
+}

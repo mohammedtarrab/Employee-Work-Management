@@ -1,0 +1,25 @@
+// .day-type {
+//   display: flex;
+//   align-items: center;
+// }
+
+// .entry-time-line-wrapper {
+//   // height: 500px;
+// }
+
+.card-wrapper {
+  display: flex;
+  flex-direction: column;
+  row-gap: 2rem;
+  background-color: var(--white);
+  padding: 1rem;
+  border-radius: var(--borderRadius);
+}
+.mat-body-1 {
+  font-weight: 700;
+  color: var(--headline-color);
+}
+.wrapper {
+  display: flex;
+  flex-direction: column;
+}

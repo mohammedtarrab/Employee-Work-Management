@@ -1,0 +1,26 @@
+<ng-container *ngIf="!checkEdit()">
+  <div class="header">
+    <h4>{{ accessTranslation + '.attendance-types' | translate }}</h4>
+    <button
+      mat-stroked-button
+      color="yellow"
+      class="card-heading-icon"
+      matTooltipPosition="above"
+      [matTooltip]="!overTime.timeManager ? ('permission-needed' | translate) : null"
+      [ngClass]="{ 'custom-disabled-button': !overTime.timeManager }"
+      (click)="openEdit()">
+      <mat-icon svgIcon="edit_list"></mat-icon>
+    </button>
+  </div>
+  <div class="body" *ngIf="!checkEdit()">
+    <div class="type" *ngFor="let type of getAttendanceTypes()">
+      <span>{{ type.name }}</span>
+      <span class="holiday" *ngIf="type['is_holiday'] || type.id === 2"
+        >({{ accessTranslation + '.is-holiday' | translate }})</span
+      >
+    </div>
+  </div>
+</ng-container>
+<ng-container *ngIf="checkEdit()">
+  <m4-attendance-types-edit></m4-attendance-types-edit>
+</ng-container>

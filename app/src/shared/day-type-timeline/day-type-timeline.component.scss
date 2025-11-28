@@ -1,0 +1,387 @@
+:host {
+  width: 100%;
+}
+
+.button[title]:hover::after {
+  content: attr(title);
+  position: absolute;
+  top: -100%;
+  background-color: red !important;
+  left: 0;
+}
+
+.list-headers {
+  border-bottom: 2px solid var(--primaryColor);
+  padding-left: 2rem;
+
+  &>div {
+    width: 30%;
+  }
+}
+
+.list-values {
+  width: 30%;
+  padding: 10px 0px;
+}
+
+.action-icon {
+  width: 2rem;
+  position: absolute;
+  left: -5px;
+  top: 1px;
+}
+
+.wtt-edit-container {
+  width: 65%;
+}
+
+.wtt-entries {
+  flex-direction: column;
+  max-height: 160px;
+  height: 160px;
+  overflow: auto;
+}
+
+.details-box {
+  margin-bottom: 30px;
+  display: flex;
+  gap: 6rem;
+}
+
+.edit-details-box {
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-icon {
+  margin-top: 20px;
+}
+
+button[color='primary'] {
+  margin-top: 20px;
+}
+
+.mat-form-field {
+  width: 50%;
+  max-width: 50%;
+
+  &.wtt-title {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  &.wtt-fields {
+    width: 30%;
+    margin-right: 0.5rem;
+  }
+}
+
+.work-time-types {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-left: 2rem;
+
+  .edit {
+    position: absolute;
+    left: 0;
+    top: -2px;
+  }
+
+  .work-time-type {
+    position: relative;
+    display: flex;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+
+  >button {
+    margin: 0 !important;
+  }
+}
+
+.timeline-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.custom-add-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  position: relative;
+  right: 15px;
+}
+
+.day-type-timeline ::ng-deep {
+  .container-time-line {
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto;
+    overflow-y: auto;
+  }
+
+  .day-type-title {
+    border: 1px solid;
+    padding: 5px 10px;
+    border-radius: 5px;
+    width: fit-content;
+  }
+
+  .timeline-container {
+    border: solid 2px;
+    width: 100%;
+    min-height: 63px;
+    margin: 1.5rem auto;
+    padding-bottom: 11px;
+    position: relative;
+    border-radius: 3px;
+
+    .title {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      height: 100%;
+
+      .disabled-btn {
+        cursor: initial !important;
+      }
+
+      button,
+      span {
+        background-color: transparent;
+        padding: 2px 7px;
+        border-radius: 2px;
+        border: 0px;
+        color: #000;
+        font-weight: 600;
+        overflow: hidden;
+        height: 100%;
+        width: 100%;
+        border: 1px solid var(--gray);
+        border-top: none;
+        border-bottom: none;
+        cursor: pointer;
+      }
+    }
+
+    .editable {
+      .ngx-slider-pointer {
+        cursor: initial !important;
+      }
+
+      .ngx-slider-selection {
+        cursor: initial;
+      }
+    }
+
+    .custom-entry {
+      margin-top: -35px;
+
+      &:not(:first-child) {
+        margin-top: -54px;
+      }
+    }
+
+    .custom-entry .ngx-slider .ngx-slider-bar {
+      background: 'transparent';
+      height: 0px;
+    }
+
+    .custom-entry .ngx-slider .ngx-slider-ticks-values-under .ngx-slider-tick-value {
+      bottom: -24px;
+    }
+
+    .custom-entry .ngx-slider .ngx-slider-selection {
+      height: 59px;
+    }
+
+    .custom-entry .ngx-slider .ngx-slider-pointer {
+      cursor: w-resize;
+      width: 10px;
+      height: 40px;
+      top: 10px;
+      outline: none;
+      // bottom: 10px;
+      // background-color: rgba($color: #333, $alpha: 0.3);
+      background-color: transparent;
+      border-radius: 4px;
+
+      &.ngx-slider-pointer-max {
+        right: 7px;
+      }
+    }
+
+    .custom-entry .ngx-slider .ngx-slider-pointer:after {
+      display: none;
+    }
+
+    .custom-entry .ngx-slider .ngx-slider-bubble {
+      display: none !important;
+    }
+
+    .ngx-slider-inner-tooltip {
+      font-size: 12px !important;
+      font-weight: 500 !important;
+    }
+
+    .custom-entry .ngx-slider .ngx-slider-tick {
+      width: 1px;
+      height: 62px;
+      margin-left: 7px;
+      border-radius: 0;
+      background: rgba($color: #000000, $alpha: 0.1) !important;
+      top: 1px;
+      cursor: initial;
+    }
+
+    .custom-entry .ngx-slider .ngx-slider-bar-wrapper {
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+      height: 0 !important;
+    }
+
+    .custom-entry .ngx-slider .ngx-slider-limit {
+      display: none;
+    }
+
+    .pins-container {
+      width: 88%;
+      margin: auto;
+    }
+
+    .pins-container .ngx-slider .ngx-slider-bar {
+      background: transparent;
+      height: 2px;
+    }
+
+    .pins-container .ngx-slider .ngx-slider-pointer {
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      top: -10px;
+      bottom: 0;
+      background-color: unset;
+      outline: none;
+
+      &:focus-visible {
+        outline: none;
+      }
+    }
+
+    .pins-container .ngx-slider .ngx-slider-pointer:after {
+      font-size: 8px;
+      font-weight: bold;
+      position: absolute;
+      top: 5px !important;
+      background: transparent !important;
+      content: '' !important;
+      width: 60px !important;
+      height: 56px !important;
+      bottom: 0;
+      left: -31.5px !important;
+    }
+
+    .pins-container .ngx-slider .ngx-slider-bubble {
+      bottom: -0px !important;
+    }
+
+    .outSide {
+      margin-top: -35px;
+
+      &:not(:first-child) {
+        margin-top: -54px;
+      }
+    }
+
+    .outSideAlone {
+      margin-top: -54px;
+    }
+
+    .outSide .ngx-slider .ngx-slider-bar {
+      background-color: #333;
+      height: 0px;
+    }
+
+    .outSide .ngx-slider .ngx-slider-ticks-values-under .ngx-slider-tick-value {
+      bottom: 5px;
+    }
+
+    .outSide .ngx-slider .ngx-slider-selection {
+      height: 30px;
+      background-color: #333;
+      background-image: linear-gradient(45deg,
+          rgba(255, 255, 255, 0.15) 25%,
+          transparent 25%,
+          transparent 50%,
+          rgba(255, 255, 255, 0.15) 50%,
+          rgba(255, 255, 255, 0.15) 75%,
+          transparent 75%,
+          transparent);
+      background-size: 1rem 1rem;
+    }
+
+    .outSide .ngx-slider .ngx-slider-pointer {
+      width: 14px;
+      height: 30px;
+      top: 0;
+      outline: none;
+      bottom: 0;
+      background-color: transparent;
+      border-radius: 4px;
+    }
+
+    .outSide .ngx-slider .ngx-slider-pointer:after {
+      display: none;
+    }
+
+    .outSide .ngx-slider .ngx-slider-bubble {
+      display: none !important;
+    }
+
+    .ngx-slider-tick {
+      font-size: 20px !important;
+    }
+
+    .outSide .ngx-slider .ngx-slider-tick {
+      width: 1px;
+      height: 3px;
+      margin-left: 7px;
+      border-radius: 0;
+      background: #000 !important;
+
+      top: 0px;
+      cursor: initial;
+    }
+
+    .outSide .ngx-slider .ngx-slider-bar-wrapper {
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+      height: 0 !important;
+    }
+
+    .outSide .ngx-slider .ngx-slider-limit {
+      display: none;
+    }
+
+    .outSide .ngx-slider .ngx-slider-pointer {
+      pointer-events: none;
+    }
+  }
+}
+
+.errorBorder {
+  border: var(--danger) 3px solid !important;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}

@@ -1,0 +1,31 @@
+<button
+  mat-stroked-button
+  color="save"
+  class="card-heading-icon"
+  [disabled]="createWorkInstructionsSettingsForm.invalid"
+  (click)="save()">
+  <mat-icon svgIcon="save"></mat-icon>
+</button>
+
+<button mat-stroked-button color="gray" class="card-heading-icon offset" (click)="overTime.closeEditMode()">
+  <mat-icon svgIcon="close"></mat-icon>
+</button>
+
+<form [formGroup]="createWorkInstructionsSettingsForm" class="dates-form">
+  <app-time-picker-drop
+    class="picker"
+    [min]="overTime.day_start"
+    [max]="overTime.day_end"
+    [slot]="overTime.work_step"
+    [fieldName]="translationAccess + '.start-work-instruction'"
+    [valueControl]="getController('start_time')"
+    [endControl]="getController('end_time')"></app-time-picker-drop>
+  <app-time-picker-drop
+    class="picker"
+    [min]="overTime.day_start"
+    [max]="overTime.day_end"
+    [slot]="overTime.work_step"
+    [fieldName]="translationAccess + '.end-work-instruction'"
+    [valueControl]="getController('end_time')"
+    [startControl]="getController('start_time')"></app-time-picker-drop>
+</form>

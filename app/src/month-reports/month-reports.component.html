@@ -1,0 +1,108 @@
+<div class="d-flex annual-header">
+  <p class="mat-body-1 sameMonth" *ngIf="dateRange?.from === dateRange?.to">
+    {{ dateRange?.from | dateTranslate: translate.currentLang : true }}
+  </p>
+  <p class="mat-body-1 header-label" *ngIf="dateRange?.from !== dateRange?.to">
+    {{ dateRange?.from | dateTranslate: translate.currentLang : true }} ~
+    {{ dateRange?.to | dateTranslate: translate.currentLang : true }}
+  </p>
+  <br>
+  <p class="header-label-2" >
+    {{ nameEmployee ? nameEmployee : '' }}
+  </p>
+  <div class="tabs">
+    <mat-button-toggle-group (change)="changeTab($event)" value="table">
+      <mat-button-toggle value="table">
+        {{ accessTranslation + '.table' | translate }}
+      </mat-button-toggle>
+      <mat-button-toggle value="project">
+        {{ accessTranslation + '.project' | translate }}
+      </mat-button-toggle>
+      <mat-button-toggle value="attendance">
+        {{ accessTranslation + '.attendance' | translate }}
+      </mat-button-toggle>
+    </mat-button-toggle-group>
+  </div>
+  <!-- Start Update -->
+  <!-- <div class="d-flex-month annual-reports-filter">
+      <button
+        mat-stroked-button
+        color="primary"
+        class="filter"
+        [matMenuTriggerFor]="menu"
+        (click)="cancelFilter()"
+        tooltip
+        [tooltipContent]="'tooltip.select-range-displayed-data' | translate"
+        tooltipPosition="left">
+        <mat-icon svgIcon="filter" class="mr-05 mb-05"></mat-icon>
+        <span>
+          {{ 'filter.title' | translate }}
+        </span>
+      </button>
+      <mat-menu #menu="matMenu" class="filter-board annual-filter">
+        <div (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()">
+          <div class="d-flex flex-column">
+            <div class="d-flex align-center">
+              <span class="range-from-to">{{ accessTranslation + '.from' | translate }}</span>
+              <app-datepicker
+                [day]="false"
+                (newDate)="updateDate($event, 'from')"
+                [dateQuery]="fromDate"
+                class="mr-2"></app-datepicker>
+            </div>
+            <div class="d-flex align-center">
+              <span class="range-from-to">{{ accessTranslation + '.to' | translate }}</span>
+              <app-datepicker
+                [day]="false"
+                (newDate)="updateDate($event, 'to')"
+                [dateQuery]="toDate"
+                class="mr-2"></app-datepicker>
+            </div>
+          </div>
+          <mat-hint class="mat-hint" *ngIf="showDateHint">{{
+            accessTranslation + '.select-end-range-after-start' | translate
+          }}</mat-hint>
+          <div class="action-btn">
+            <button mat-stroked-button color="accent" class="bg-white" (click)="menu.closed.emit(); cancelFilter()">
+              {{ 'buttons.close' | translate }}
+            </button>
+            <button
+              mat-stroked-button
+              color="primary"
+              class="bg-white"
+              (click)="menu.closed.emit(); applyFilter()"
+              [disabled]="showDateHint">
+              {{ 'buttons.apply' | translate }}
+            </button>
+          </div>
+        </div>
+      </mat-menu>
+      <app-searchable-dropdown
+        style="width: 250px !important"
+        *ngIf="overTime.isTimeManager() || overTime.isTimeSupervisor()"
+        [currentValue]="employeeData"
+        [accessTranslation]="accessTranslation"
+        [skipReset]="true"
+        [allUsers]="true"
+        [fControl]="employee"
+        (changeEmployee)="changeEmployee($event)"
+        label="employee-name"
+        placeholder="search-for-employee">
+      </app-searchable-dropdown>
+    </div> -->
+  <!-- End Update -->
+</div>
+<m4-table-tab
+  *ngIf="currentTab == 'table'"
+  (date)="dateChanges($event)"
+  (employee)="employeeChanges($event)"
+  [employeeId]="employee.value"
+  [dateRange]="appliedFilter"></m4-table-tab>
+<m4-project-tab
+  *ngIf="currentTab == 'project'"
+  [employeeId]="employee.value"
+  [dateRange]="appliedFilter"></m4-project-tab>
+<m4-attendance-tab
+  *ngIf="currentTab == 'attendance'"
+  [employeeId]="employee.value"
+  [dateRange]="appliedFilter"></m4-attendance-tab>

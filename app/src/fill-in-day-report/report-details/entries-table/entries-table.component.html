@@ -1,0 +1,60 @@
+<ng-container [formGroup]="formGroup" *ngIf="formGroup">
+  <div class="entries-table">
+    <div class="b-bottom">
+      <div class="columns">
+        <span class="mat-display-1 green">
+          {{ translationAccessWork + '.entry-title' | translate }}
+        </span>
+        <span class="mat-display-1 green">
+          {{ translationAccessWork + '.time-required' | translate }}
+        </span>
+      </div>
+    </div>
+    <div formArrayName="entries" class="business-details">
+      <div class="grid-def-column" *ngFor="let entry of getEntriesControls(); let i = index" [formGroupName]="i">
+        <div class="row-actions">
+          <button
+            [ngClass]="{ 'custom-disabled-button': !entry.get('canEditEntry')?.value }"
+            [disabled]="!entry.get('canEditEntry')?.value"
+            [matTooltip]="
+              entry.get('canEditEntry')?.value ? '' : (translationAccess + '.cannot-edit-entry' | translate)
+            "
+            mat-icon-button
+            class="action-icon"
+            (click)="deleteEntry(i, entry)">
+            <mat-icon svgIcon="delete"></mat-icon>
+          </button>
+          <button
+            [ngClass]="{ 'custom-disabled-button': !entry.get('canEditEntry')?.value }"
+            [disabled]="!entry.get('canEditEntry')?.value"
+            [matTooltip]="
+              entry.get('canEditEntry')?.value ? '' : (translationAccess + '.cannot-edit-entry' | translate)
+            "
+            mat-icon-button
+            class="action-icon"
+            (click)="editEntry(i)">
+            <mat-icon svgIcon="edit_list"></mat-icon>
+          </button>
+        </div>
+
+        <div class="columns">
+          <div class="br">{{ entry.controls['name']?.value }}</div>
+          <div class="br">
+            {{ convertNumberToTime(entry.controls['starts_at']?.value) }}
+            <span class="dash-m4"> - </span>
+            {{ convertNumberToTime(entry.controls['ends_at']?.value) }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <button
+      class="add-btn"
+      color="add"
+      mat-stroked-button
+      (click)="addEntry()"
+      [matTooltip]="checkIfStart() ? (translationAccess + '.set-arrival-first' | translate) : null"
+      [style.opacity]="checkIfStart() ? '0.5' : '1'">
+      <mat-icon svgIcon="add"> </mat-icon>
+    </button>
+  </div>
+</ng-container>

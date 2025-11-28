@@ -1,0 +1,92 @@
+<mat-card class="day-type-card" [formGroup]="dayTypesForm">
+  <div class="day-type-header">
+    <mat-card-title class="w-50">{{ translationAccess + '.day-types' | translate }}</mat-card-title>
+
+    <button
+      mat-stroked-button
+      class="mat-add insert-day"
+      color="primary"
+      (click)="addDayType()"
+      matTooltipPosition="above"
+      [matTooltip]="!overTime.isTimeManager() ? ('permission-needed' | translate) : null"
+      [ngClass]="{ 'custom-disabled-button': !overTime.isTimeManager() }">
+      <mat-icon svgIcon="add" class="mat-icon-plus"></mat-icon>
+      <p>{{ translationAccess + '.add-day-type' | translate }}</p>
+    </button>
+  </div>
+  <mat-accordion formArrayName="dayType">
+    <ng-container *ngFor="let dayType of getDayTypesControls(); let i = index; let last = last" [formGroupName]="i">
+      <mat-expansion-panel #matExpansionPanel1 [expanded]="last && getControl(dayType, 'editMode').value">
+        <mat-expansion-panel-header (click)="expandPanel(matExpansionPanel1, $event)">
+          <mat-panel-title>
+            <div class="day-type-info">
+              <ng-container *ngIf="getControl(dayType, 'editMode').value">
+                <mat-form-field appearance="outline" class="day-type-name">
+                  <mat-label>{{ translationAccess + '.day-type-name' | translate }}</mat-label>
+                  <input
+                    matInput
+                    autocomplete="off"
+                    formControlName="name"
+                    (input)="validateName()"
+                    (keydown)="$event.stopPropagation()" />
+                  <mat-error><app-error-viewer [control]="getControl(dayType, 'name')"></app-error-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="day-type-name">
+                  <mat-label>{{ translationAccess + '.day-type-number' | translate }}</mat-label>
+                  <input
+                    matInput
+                    autocomplete="off"
+                    formControlName="day_type_num"
+                    (input)="validateNumber()"
+                    (keydown)="$event.stopPropagation()" />
+                  <mat-error>
+                    <app-error-viewer
+                      [control]="getControl(dayType, 'day_type_num')"
+                      [maxLength]="20"></app-error-viewer>
+                  </mat-error>
+                </mat-form-field>
+                <app-color-picker [colorControl]="getControl(dayType, 'color')"></app-color-picker>
+                <mat-form-field appearance="outline" class="type">
+                  <mat-label>
+                    {{ translationAccess + '.type' | translate }}
+                  </mat-label>
+                  <mat-select formControlName="type">
+                    <mat-option [value]="1">
+                      {{ translationAccess + '.working' | translate }}
+                    </mat-option>
+                    <mat-option [value]="2">
+                      {{ translationAccess + '.holiday' | translate }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </ng-container>
+              <ng-container *ngIf="!getControl(dayType, 'editMode').value">
+                <div class="mat-custom-caption">{{ getControl(dayType, 'name').value }}</div>
+                <div class="mat-custom-caption">{{ getControl(dayType, 'day_type_num').value }}</div>
+                <div class="color-pick" [ngStyle]="{ 'background-color': getControl(dayType, 'color').value }"></div>
+                <div class="mat-custom-caption holiday" *ngIf="getControl(dayType, 'type').value">
+                  {{
+                    getControl(dayType, 'type').value == 2
+                      ? (translationAccess + '.holiday' | translate)
+                      : (translationAccess + '.working' | translate)
+                  }}
+                </div>
+              </ng-container>
+            </div>
+            <app-day-type-timeline [timelineForm]="getDayType(i)"></app-day-type-timeline>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <ng-template matExpansionPanelContent>
+          <div class="time-line-flex">
+            <!-- <app-day-type-timeline [timelineForm]="getDayType(i)"></app-day-type-timeline> -->
+            <m4-timeline-table
+              [formArray]="getDayTypes()"
+              [timelineForm]="getDayType(i)"
+              [controlIndex]="i"></m4-timeline-table>
+          </div>
+        </ng-template>
+      </mat-expansion-panel>
+    </ng-container>
+  </mat-accordion>
+</mat-card>

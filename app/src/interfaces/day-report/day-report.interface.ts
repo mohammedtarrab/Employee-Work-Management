@@ -1,0 +1,35 @@
+import { EntryType } from '../overtime/entry-type.interface';
+export interface DayReport {
+  id: number;
+  note: string;
+  type_of_report: number;
+  is_today?: boolean;
+  come_platform: 0 | 1;
+  leave_platform: 0 | 1;
+  come_directly: 0 | 1;
+  leave_directly: 0 | 1;
+  edit_come: number;
+  edit_leave: number;
+  edit_arrival: number;
+  edit_departure: number;
+  late_come: string;
+  early_leave: string;
+  location: string;
+  near_prefecture_trip: number;
+  far_prefecture_trip: number;
+  same_prefecture_trip: number;
+  go_straight_direct: number;
+  straight_direct: number;
+  is_real_save: number;
+  is_holiday: boolean;
+  is_signatures: boolean;
+  date: string;
+  entries: EntryType[];
+  attendance_status: number;
+  actual_arrival: number;
+  actual_departure: number;
+  total_break: number;
+  total_working: number;
+  workInstruction?;
+  overTimeSetting?;
+}

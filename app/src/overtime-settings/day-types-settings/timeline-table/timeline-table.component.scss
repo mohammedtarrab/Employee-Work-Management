@@ -1,0 +1,71 @@
+:host {
+  width: 100%;
+  padding-top: 16px;
+}
+
+.timeline-table-container {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  row-gap: 1em;
+  align-items: center;
+
+  .grid-border-btm {
+    display: grid;
+
+    grid-template-columns: repeat(2, 92px) repeat(5, 164px);
+  }
+
+  .timeline-table-row {
+    position: relative;
+    display: grid;
+
+    grid-template-columns: repeat(2, 30px) repeat(5, 204px);
+    column-gap: 0.8em;
+
+    div:first-child {
+      grid-column: 3;
+    }
+
+    div {
+      display: flex;
+      align-items: center;
+      word-break: break-word;
+    }
+
+    .edit-work-time {
+      color: #ceb35e !important;
+    }
+
+    .add-work-time {
+      grid-column: 7;
+      margin-left: auto;
+    }
+
+    .action-editing {
+      display: flex;
+    }
+  }
+
+  .timeline-table-content {
+    height: 200px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    row-gap: 24px;
+    margin-left: 12px;
+    align-items: center;
+  }
+
+  .edit-nav-section {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.7em;
+    right: -2px;
+    top: 0;
+  }
+}
+.mat-custom-caption {
+  color: var(--m4Head);
+}

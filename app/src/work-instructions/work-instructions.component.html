@@ -1,0 +1,60 @@
+<mat-drawer-container hasBackdrop="true">
+  <mat-drawer #drawer mode="over" position="end">
+    <app-filter-table
+      [drawer]="drawer"
+      [fields]="listOfInputs"
+      [accessTranslation]="accessTranslation"
+      (paginationConfig)="updateFilter($event)"
+      [action]=""
+      [outFilter]="true"
+      [formValue]="filter">
+    </app-filter-table>
+  </mat-drawer>
+  <div class="d-flex-between">
+    <div class="row-center" [formGroup]="workInstructionDate">
+      <app-datepicker
+        [month]="true"
+        [week]="true"
+        [weekNumber]="workInsService.weekNumber"
+        [externalWeekRange]="true"
+        [firstDate]="workInsService.firstDate"
+        [lastDate]="workInsService.lastDate"
+        [day]="false"
+        (newDate)="dateChanged($event)"
+        [dateQuery]="dateQuery"
+        [timeSettings]="workInsService.overTimeSettings"
+        [updateDateOnly]="dateCh"></app-datepicker>
+      <p>
+        {{ workInsService.showStart | dateNoYear: workInsService.translate.currentLang }} ~
+        {{ workInsService.showEnd | dateNoYear: workInsService.translate.currentLang }}
+      </p>
+    </div>
+    <div class="d-flex">
+      <span
+        class="d-flex align-center mr-1 cursor-pointer"
+        *ngIf="assignInstructionErrors"
+        (click)="openAssignErrorsDialog()">
+        <mat-icon svgIcon="error_icon_red_square" class="error-sqaure"></mat-icon>
+      </span>
+
+      <button
+        mat-stroked-button
+        color="primary"
+        class="filter"
+        (click)="drawer.toggle()"
+        tooltip
+        [tooltipContent]="'tooltip.select-how-to-filter-the-table' | translate"
+        tooltipPosition="left">
+        <mat-icon svgIcon="filter" class="mr-05 mb-05"></mat-icon>
+        <span>
+          {{ 'filter.title' | translate }}
+        </span>
+      </button>
+    </div>
+  </div>
+  <m4-work-instructions-grid
+    (assignInstructionErrors)="getNewAssignErrors($event)"
+    (skipLastChange)="handelDate($event)"
+    [currentQuery]="currentQuery"
+    (startMonth)="fillIn($event)"></m4-work-instructions-grid>
+</mat-drawer-container>

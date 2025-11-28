@@ -1,0 +1,34 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.error-msg {
+  color: rgb(254, 20, 20);
+  line-height: 1.3em;
+}
+
+.mat-form-field {
+  width: 70%;
+  max-width: 70%;
+  margin-right: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.data-box {
+  padding-right: 1rem;
+  display: flex;
+  flex-direction: column;
+  row-gap: 26px;
+  margin-top: 25px !important;
+}
+
+.data-row {
+  display: flex;
+  justify-content: space-between;
+}
+.mat-custom-caption {
+  color: var(--m4Head);
+}

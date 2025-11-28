@@ -1,0 +1,104 @@
+<button
+  mat-stroked-button
+  color="save"
+  class="card-heading-icon"
+  [disabled]="workTimeTypeSettingsForm.invalid"
+  (click)="save()">
+  <mat-icon svgIcon="save"></mat-icon>
+</button>
+<button mat-stroked-button color="gray" class="card-heading-icon offset" (click)="overTime.closeEditMode()">
+  <mat-icon svgIcon="close"></mat-icon>
+</button>
+
+<div class="work-grid grid-border-btm">
+  <div class="list-item mat-custom-caption">{{ translationAccess + '.name-id' | translate }}</div>
+  <div class="list-item mat-custom-caption">{{ translationAccess + '.work-type' | translate }}</div>
+  <div class="list-item mat-custom-caption">{{ translationAccess + '.work-time-type-title' | translate }}</div>
+  <div class="list-item mat-custom-caption">{{ translationAccess + '.extra-percentage' | translate }}</div>
+  <div class="list-item mat-custom-caption" style="grid-column: span 1">
+    {{ translationAccess + '.color' | translate }}
+  </div>
+  <div class="list-item mat-custom-caption">{{ translationAccess + '.description' | translate }}</div>
+</div>
+<div class="grid-container-details" #workTimeTypeContainer [formGroup]="workTimeTypeSettingsForm">
+  <ng-container formArrayName="workTimeTypes">
+    <div class="work-grid" *ngFor="let work of workTimeTypesControls; let id = index" [formGroupName]="id">
+      <div class="delete-btn fit-tooltip" *ngIf="id >= 1" style="margin-top: 8px">
+        <button
+          class="fit-tooltip"
+          mat-icon-button
+          type="button"
+          matTooltipPosition="above"
+          [matTooltip]="work.get('is_used')?.value ? ('prevent-delete' | translate) : null"
+          [ngClass]="{ 'custom-disabled-button': work.get('is_used')?.value }"
+          (click)="deleteWorkTimeType(id)">
+          <mat-icon svgIcon="delete"></mat-icon>
+        </button>
+      </div>
+      <div>
+        <mat-form-field appearance="outline">
+          <input matInput type="text" formControlName="name_id" autocomplete="off" (keydown)="validateId()" />
+          <mat-error>
+            <app-error-viewer [control]="getField(id, 'name_id')" [maxLength]="2"></app-error-viewer>
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div>
+        <mat-form-field appearance="outline">
+          <mat-select
+            formControlName="work_type"
+            disableOptionCentering
+            md-container-class="mySelect"
+            panelClass="dropDown-overlay">
+            <ng-container *ngIf="id === 0">
+              <mat-option *ngFor="let shift of overTime.work_type | keyvalue" [value]="+shift.key">
+                {{ translationAccess + '.' + shift.value | translate }}</mat-option
+              >
+            </ng-container>
+            <ng-container *ngIf="id > 0">
+              <mat-option *ngFor="let shift of overTime.other_work_type | keyvalue" [value]="+shift.key">
+                {{ translationAccess + '.' + shift.value | translate }}</mat-option
+              >
+            </ng-container>
+          </mat-select>
+          <mat-error><app-error-viewer [control]="getField(id, 'work_type')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+
+      <div>
+        <mat-form-field type="text" appearance="outline">
+          <input matInput formControlName="title" autocomplete="off" (keydown)="validateTitle()" />
+          <mat-error><app-error-viewer [control]="getField(id, 'title')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+      <div>
+        <mat-form-field type="text" appearance="outline">
+          <span matPrefix class="prefix-per">%</span>
+          <input matInput formControlName="extra_percentage" autocomplete="off" />
+
+          <mat-error><app-error-viewer [control]="getField(id, 'extra_percentage')"></app-error-viewer></mat-error>
+        </mat-form-field>
+      </div>
+      <div class="pick-color">
+        <app-color-picker [colorControl]="work.get('color')" [colors]="workTimeTypeColors"> </app-color-picker>
+      </div>
+      <div>
+        <mat-form-field appearance="outline">
+          <input matInput formControlName="description" autocomplete="off" />
+          <mat-error>
+            <app-error-viewer [control]="getField(id, 'description')" [maxLength]="50"></app-error-viewer>
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+  </ng-container>
+</div>
+<button
+  mat-stroked-button
+  color="save"
+  type="button"
+  class="plus-btn"
+  (click)="addNewWorkTimeType()"
+  [disabled]="workTimeTypeSettingsForm.invalid">
+  <mat-icon svgIcon="add"></mat-icon>
+</button>

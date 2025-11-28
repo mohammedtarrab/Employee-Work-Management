@@ -1,0 +1,35 @@
+:host {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.row-center {
+  column-gap: 2em;
+  margin: 3px 0px;
+
+  .btn-search {
+    align-self: flex-end;
+    justify-self: flex-end;
+  }
+}
+
+.d-flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.department-section {
+  width: 10%;
+}
+
+.department-section ::ng-deep {
+  .mat-form-field-outline {
+    background-color: var(--white) !important;
+    border-radius: 3px;
+  }
+}
+.error-sqaure.mat-icon {
+  scale: 1.5 !important;
+}

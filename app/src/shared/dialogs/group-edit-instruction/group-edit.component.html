@@ -1,0 +1,192 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true">
+</app-custom-dialog>
+
+<div class="mat-typography">
+  <ng-template #headerTemplate>
+    <p>{{ translationAccess + '.edit-work-instruction' | translate }}</p>
+  </ng-template>
+
+  <ng-template #section>
+    <mat-stepper [linear]="true" class="stepper" #stepper style="position: relative; height: 100%; width: 100%">
+      <mat-step [completed]="mapIds.size > 0" [editable]="mapIds.size > 0">
+        <form class="stepper-form-cont">
+          <ng-template matStepLabel>{{ translationAccess + '.select-employees' | translate }}</ng-template>
+          <div class="serach-group-filter">
+            <mat-form-field class="search-input">
+              <mat-icon svgIcon="search_green" class="mr-05" matPrefix></mat-icon>
+              <input
+                #searchInput
+                matInput
+                autocomplete="off"
+                class="search-input"
+                placeholder="{{ translationAccess + '.search-for-employee' | translate }}"
+                (input)="onInput($event)" />
+              <mat-spinner [diameter]="20" class="input-spinner" matSuffix *ngIf="searchLoader"></mat-spinner>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" style="min-width: 35%">
+              <mat-label>{{ translationAccess + '.recently-assigned' | translate }}</mat-label>
+              <mat-select (valueChange)="onChangeFilterDaysValue($event)">
+                <mat-option
+                  *ngFor="
+                    let option of [
+                      { name: 'all', value: 0 },
+                      { name: 'last-30-days', value: 1 }
+                    ]
+                  "
+                  [value]="option.value">
+                  {{ translationAccess + '.' + option.name | translate }}
+                </mat-option>
+              </mat-select>
+              <mat-spinner [diameter]="20" class="input-spinner" matSuffix *ngIf="instructionFilter"></mat-spinner>
+            </mat-form-field>
+          </div>
+
+          <div
+            class="emp-row"
+            style="padding-bottom: 12px; border-bottom: 3px solid var(--primaryColor); text-align: left">
+            <p class="mat-body-1" style="grid-column: span 2; text-align: left">
+              {{ translationAccess + '.employee-name' | translate }}
+            </p>
+            <p class="mat-body-1" style="text-align: left">{{ translationAccess + '.department' | translate }}</p>
+          </div>
+          <div class="overlay-load" *ngIf="mainLoader">
+            <mat-spinner [diameter]="40" class="input-spinner" matSuffix></mat-spinner>
+          </div>
+          <p *ngIf="employees?.length == 0 && !loading && !mainLoader">
+            {{ translationAccess + '.no-employees' | translate }}
+          </p>
+          <div class="infinit-scroll" infiniteScroll (scrollPosition)="onScrollEnd($event)">
+            <div
+              *ngFor="let emp of employees; let i = index"
+              class="emp-row"
+              [ngStyle]="{ 'background-color': i % 2 ? 'rgb(235, 235, 235)' : '' }">
+              <div class="sub-row" style="grid-column: span 2">
+                <mat-checkbox
+                  color="primary"
+                  class="check-work"
+                  (change)="checkEmp($event, emp)"
+                  [checked]="emp.checked">
+                </mat-checkbox>
+                <img [src]="emp.image" class="emp-image" />
+                <p class="emp-name">{{ emp | nameJapan }}</p>
+              </div>
+              <p style="text-align: left">{{ emp?.dueDepartment?.name }}</p>
+            </div>
+            <div class="spinner-container" *ngIf="loading">
+              <mat-spinner [diameter]="30"></mat-spinner>
+            </div>
+          </div>
+        </form>
+        <div class="stepper-actions">
+          <button mat-stroked-button color="accent" matStepperPrevious type="button" (click)="closeDialog()">
+            {{ 'buttons.cancel' | translate }}
+          </button>
+          <button
+            mat-stroked-button
+            color="primary"
+            matStepperNext
+            type="button"
+            [disabled]="mapIds.size === 0"
+            [matTooltip]="mapIds.size === 0 ? (translationAccess + '.at-least-employee' | translate) : ''">
+            {{ 'buttons.next' | translate }}
+          </button>
+        </div>
+      </mat-step>
+      <mat-step>
+        <form class="stepper-form-cont">
+          <ng-template matStepLabel>
+            <span [matTooltip]="mapIds.size === 0 ? (translationAccess + '.at-least-employee' | translate) : ''">{{
+              translationAccess + '.set-work' | translate
+            }}</span>
+          </ng-template>
+          <div [formGroup]="data.group" class="work-wrapper">
+            <ng-container *ngFor="let key of getControls(); let i = index">
+              <div class="form-row-edit" *ngIf="!previousMonth(key)">
+                <ng-container [formGroupName]="key">
+                  <div class="day-date">
+                    <span>{{ data.group.value[key].date | dateTranslate: translate.currentLang }}</span>
+                    <span>{{ translationAccess + '.day ' + (i + 1) | translate }}</span>
+                  </div>
+                  <mat-checkbox
+                    formControlName="is_checked"
+                    color="primary"
+                    class="check-work"
+                    (change)="onCheckboxChange($event)">
+                  </mat-checkbox>
+                  <div class="time-wrapper">
+                    <div class="time-row">
+                      <app-time-picker-drop
+                        [disabled]="!data.group.value[key].is_checked"
+                        [withEqual]="true"
+                        [endControl]="getField(key, 'ends_at')"
+                        [required]="false"
+                        [resetControl]="true"
+                        [valueControl]="getField(key, 'starts_at')"
+                        [fieldName]="translationAccess + '.from'"
+                        [v]="getField(key, 'starts_at')?.value"
+                        [min]="workInstructionService.overTimeSettings.day_start"
+                        [max]="workInstructionService.overTimeSettings.day_end"
+                        [fullWidth]="true"
+                        [slot]="workInstructionService.overTimeSettings.work_step"></app-time-picker-drop>
+                      <app-time-picker-drop
+                        [disabled]="!data.group.value[key].is_checked"
+                        [withEqual]="true"
+                        [startControl]="getField(key, 'starts_at')"
+                        [required]="false"
+                        [valueControl]="getField(key, 'ends_at')"
+                        [fieldName]="translationAccess + '.to'"
+                        [resetControl]="true"
+                        [fullWidth]="true"
+                        [v]="getField(key, 'ends_at')?.value"
+                        [min]="workInstructionService.overTimeSettings.day_start"
+                        [max]="workInstructionService.overTimeSettings.day_end"
+                        [slot]="workInstructionService.overTimeSettings.work_step"></app-time-picker-drop>
+                    </div>
+                    <div class="day-type-row {{ !data.group.value[key].is_checked ? 'disabled-div' : '' }}">
+                      <mat-form-field appearance="outline" class="dayTypeCell" style="width: 100%">
+                        <mat-label>{{ translationAccess + '.label' | translate }}</mat-label>
+                        <mat-select formControlName="day_type_id">
+                          <mat-option value=""> </mat-option>
+                          <mat-option *ngFor="let dayType of workInstructionService.dayTypes" [value]="dayType.id">
+                            {{ dayType.name }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+            </ng-container>
+          </div>
+        </form>
+        <div class="stepper-actions">
+          <button mat-stroked-button color="accent" matStepperPrevious type="button">
+            {{ 'buttons.back' | translate }}
+          </button>
+          <button
+            mat-stroked-button
+            color="primary"
+            matStepperNext
+            type="button"
+            [matTooltip]="isWorkInstructionInvalid ? (translationAccess + '.at-least-day' | translate) : ''"
+            [disabled]="mapIds.size === 0 || !data.group.valid || isWorkInstructionInvalid"
+            (click)="save()">
+            {{ 'buttons.save' | translate }}
+          </button>
+        </div>
+      </mat-step>
+    </mat-stepper>
+  </ng-template>
+
+  <ng-template #footerTemplate>
+    <!-- <button mat-stroked-button color="accent" (click)="closeDialog()">{{ 'buttons.cancel' | translate }}</button>
+    <button mat-stroked-button [color]="'primary'" (click)="next()">
+      {{ 'buttons.save' | translate }}
+    </button> -->
+  </ng-template>
+</div>

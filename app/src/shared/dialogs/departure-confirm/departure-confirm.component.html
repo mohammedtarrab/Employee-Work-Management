@@ -1,0 +1,32 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [centralize]="true"
+  [centralizeFooter]="true"
+  [hideClose]="true"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <div>
+    <p>{{ accessTranslation + '.departure-confirm' | translate }}</p>
+  </div>
+</ng-template>
+<ng-template #section>
+  <div class="mat-typography">
+    <p>
+      {{ accessTranslation + '.departure-confirm-msg' | translate }}
+      ?
+    </p>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" class="bg-white" (click)="dialog.close()">
+    {{ 'buttons.cancel' | translate }}
+  </button>
+  <button mat-stroked-button color="accent" class="bg-white" (click)="dialog.close('save')">
+    {{ 'buttons.save' | translate }}
+  </button>
+  <button mat-flat-button color="primary" class="bg-white" (click)="dialog.close('completeSave')">
+    {{ 'buttons.complete' | translate }}
+  </button>
+</ng-template>

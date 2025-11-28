@@ -1,0 +1,87 @@
+@import '../fill-in-day-report.component.scss';
+
+.time-container {
+  display: flex;
+  column-gap: 1rem;
+  align-items: center;
+
+  span {
+    color: #35423f;
+    letter-spacing: 2px;
+  }
+
+  span:first-child {
+    color: #157160;
+  }
+}
+
+.arrival-time-content {
+  margin-bottom: 1rem;
+}
+
+.arrival-time-content,
+.departure-time-content {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1rem;
+
+  .reset-button {
+    background: var(--primaryColor) !important;
+  }
+
+  .real-arrival {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    column-gap: 0.3em;
+  }
+}
+
+.mat-form-field {
+  width: 40%;
+  max-width: 40%;
+}
+
+.card-wrapper {
+  display: flex;
+  flex-direction: column;
+  row-gap: 1.5rem;
+}
+
+.card-title {
+  font-weight: 700;
+  color: #35423f;
+}
+
+.time-picker-wrapper {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+}
+
+.time-picker {
+  height: 35px;
+
+  ::ng-deep mat-form-field {
+    max-width: 10.5rem;
+  }
+}
+
+.pin-btn {
+  scale: 1.5;
+  max-height: 25px;
+  max-width: 25px;
+  z-index: 2;
+
+  span.mat-button-wrapper {
+    max-height: 25px !important;
+    line-height: 25px !important;
+  }
+}
+
+.disable {
+  cursor: no-drop;
+}

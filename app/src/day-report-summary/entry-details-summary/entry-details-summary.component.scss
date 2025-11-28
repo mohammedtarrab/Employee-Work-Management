@@ -1,0 +1,123 @@
+@import '../date-time-summary/date-time-summary.component.scss';
+
+.section-top {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+
+  .left {
+    grid-column: 2 / 7;
+    display: flex;
+    flex-direction: column;
+    row-gap: 1rem;
+  }
+
+  .right {
+    grid-column: 8 / 13;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    row-gap: 1rem;
+
+    .grid-head {
+      grid-column: 1 / 13;
+      display: grid;
+      grid-template-columns: subgrid;
+      height: fit-content;
+      padding: 0 0 1rem;
+      border-bottom: solid 4px var(--primaryColor);
+
+      span {
+        color: var(--m4Head);
+
+        &:first-child {
+          grid-column: 2 / 7;
+        }
+
+        &:last-child {
+          grid-column: 12 / 13;
+        }
+      }
+    }
+
+    .grid-body {
+      max-height: 120px;
+      min-height: 100px;
+      overflow-y: scroll;
+      grid-column: 1 / 13;
+      display: grid;
+      grid-template-columns: subgrid;
+      height: fit-content;
+      row-gap: 1.25rem;
+    }
+
+    .et {
+      grid-column: 2 / 7;
+      word-break: break-word !important;
+      width: 50%;
+    }
+
+    .tr {
+      grid-column: 10 / 13;
+    }
+  }
+
+  .entries-table {
+    text-align: left;
+    width: 500px;
+    border-collapse: collapse;
+
+    thead {
+      border-bottom: 3px solid var(--primaryColor);
+      display: block;
+      >th{
+        width:250px;
+        max-width:250px;
+      }
+    }
+
+    tbody {
+      max-height: 200px;
+      overflow: auto;
+      display: block;
+      &>tr {
+        height: 45px;
+        .mat-body-2 {
+          line-height: 20px;
+          padding-right: 15px;
+          width:250px;
+          max-width:250px;
+        }
+
+        &.no-entries-msg {
+          top: 10px;
+          position: relative;
+        }
+      }
+    }
+  }
+}
+
+.mat-display-2 {
+  grid-template-columns: repeat(3, 1fr);
+
+  span {
+    &:first-child {
+      grid-column: 1 / 3;
+    }
+
+    &:last-child {
+      grid-column: 3 / 4;
+    }
+  }
+}
+
+.mat-body-2 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accentColor);
+  letter-spacing: 2px;
+}
+
+.text-center {
+  font-size: 12px;
+}

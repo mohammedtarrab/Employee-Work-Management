@@ -1,0 +1,61 @@
+<div class="settings-timeline-wrapper">
+  <div class="settings-timeline-container">
+    <div
+      class="pins"
+      *ngIf="pins.comeTime !== null && pins.leaveTime === null"
+      [ngClass]="{ disabled: !dayTimeLineConfig.editable }">
+      <ngx-slider
+        [(value)]="pins.comeTime"
+        [options]="pinsOptions()"
+        (userChangeStart)="onUserChangePinStart($event)"
+        (userChangeEnd)="onUserChangePinEnd($event)">
+      </ngx-slider>
+    </div>
+    <div
+      class="pins"
+      *ngIf="pins.comeTime !== null && pins.leaveTime !== null"
+      [ngClass]="{ disabled: !dayTimeLineConfig.editable }">
+      <ngx-slider
+        [(value)]="pins.comeTime"
+        [options]="pinsOptions()"
+        [(highValue)]="pins.leaveTime"
+        (userChangeStart)="onUserChangePinStart($event)"
+        (userChangeEnd)="onUserChangePinEnd($event)">
+      </ngx-slider>
+    </div>
+    <div *ngFor="let setting of overtimeSettings" class="setting" [ngClass]="{ disabled: !dayTimeLineConfig.editable }">
+      <ngx-slider
+        [(value)]="setting.starts_at"
+        id="settings"
+        class="settings"
+        [(highValue)]="setting.ends_at"
+        [options]="settingsOptions(setting)">
+      </ngx-slider>
+    </div>
+  </div>
+</div>
+
+<div class="timeline-wrapper">
+  <div class="timeline-container" [style.borderColor]="selectedDayType?.color">
+    <div *ngFor="let unAvailableTime of unAvailableTimes" class="un-available-time">
+      <ngx-slider
+        [(value)]="unAvailableTime.starts_at"
+        id="unAvailableTime"
+        [(highValue)]="unAvailableTime.ends_at"
+        [options]="unAvailableTimeOptions()">
+      </ngx-slider>
+    </div>
+    <div
+      *ngFor="let entryType of dayTimeLineConfig.entry_types"
+      class="fill-custom-entry"
+      [ngClass]="{ disabled: !dayTimeLineConfig.editable }">
+      <ngx-slider
+        [(value)]="entryType.starts_at"
+        [(highValue)]="entryType.ends_at"
+        [options]="entryTypeOptions(entryType)"
+        (userChangeStart)="onUserChangeStart($event)"
+        (userChangeEnd)="onUserChangeEnd($event, entryType.canEditEntry)">
+      </ngx-slider>
+    </div>
+  </div>
+</div>

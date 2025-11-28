@@ -1,0 +1,30 @@
+<div class="grid-container">
+  <div class="grid-form" [formGroup]="gridForm">
+    <ag-grid-angular
+      class="ag-theme-balham"
+      style="width: 100%; height: 68vh"
+      [suppressPaginationPanel]="true"
+      [gridOptions]="gridOptions"
+      [rowHeight]="50">
+    </ag-grid-angular>
+    <footer>
+      <div *ngIf="!editMode" class="edit-wi-btn">
+        <button
+          mat-stroked-button
+          color="primary"
+          style="grid-column: 7"
+          matTooltipPosition="above"
+          [matTooltip]="!checkSuperVisor() ? ('permission-needed' | translate) : null"
+          [ngClass]="{ 'custom-disabled-button': !checkSuperVisor() }"
+          (click)="openEditMode()">
+          {{ accessTranslation + '.edit' | translate }}
+        </button>
+      </div>
+      <app-grid-paginate
+        [paginationConfig]="metaQuery"
+        [gridOptions]="gridOptions"
+        (newData)="applyChanges($event)"
+        style="grid-column: -1"></app-grid-paginate>
+    </footer>
+  </div>
+</div>

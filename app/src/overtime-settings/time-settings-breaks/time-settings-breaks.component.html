@@ -1,0 +1,34 @@
+<ng-container *ngIf="!checkEdit()">
+  <div class="header">
+    <h4>{{ accessTranslation + '.breaks' | translate }}</h4>
+    <button
+      mat-stroked-button
+      color="yellow"
+      class="card-heading-icon"
+      matTooltipPosition="above"
+      [matTooltip]="!overTime.timeManager ? ('permission-needed' | translate) : null"
+      [ngClass]="{ 'custom-disabled-button': !overTime.timeManager }"
+      (click)="openEdit()">
+      <mat-icon svgIcon="edit_list"></mat-icon>
+    </button>
+  </div>
+  <div class="body" *ngIf="!checkEdit()">
+    <div class="break" *ngFor="let break of getBreaks()">
+      <span [style.--color]="break.color" class="color"></span>
+      <span class="data-view">
+        <span class="br">{{ break.name }}</span>
+        <span>
+          <span style="color: var(--m4Head)">{{ (accessTranslation + '.default-start-time' | translate) + ': ' }}</span>
+          <span>{{ break.start_time | floatToTime }}</span>
+        </span>
+        <span>
+          <span style="color: var(--m4Head)"> {{ (accessTranslation + '.default-end-time' | translate) + ': ' }}</span>
+          <span>{{ break.end_time | floatToTime }}</span>
+        </span>
+      </span>
+    </div>
+  </div>
+</ng-container>
+<ng-container *ngIf="checkEdit()">
+  <m4-time-settings-breaks-edit></m4-time-settings-breaks-edit>
+</ng-container>

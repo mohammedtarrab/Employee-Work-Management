@@ -1,0 +1,37 @@
+:host {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+
+}
+
+.head {
+  height: 50px;
+  margin: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  // padding: 10px;
+
+  .month-info {
+    display: flex;
+    align-items: center;
+    column-gap: 1em;
+  }
+}
+
+.sig-list {
+  height: 85%;
+}
+
+.mat-drawer {
+  width: 300px;
+  height: 90%;
+  padding: 20px;
+  border-radius: var(--borderRadius);
+  box-shadow: var(--cardBoxShadow);
+}
+
+.filter {
+  background: var(--white) !important;
+}

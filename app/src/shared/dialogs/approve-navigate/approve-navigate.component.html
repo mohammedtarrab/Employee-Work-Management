@@ -1,0 +1,26 @@
+<app-custom-dialog
+[headerTemplate]="headerTemplate"
+[messageTemplate]="messageTemplate"
+[footerTemplate]="footerTemplate"
+[hideClose]="true">
+</app-custom-dialog>
+<div class="mat-typography">
+<ng-template #headerTemplate>
+  <div>
+    <h4 class="header-text">{{ translationAccess + '.navigate-title' | translate }}</h4>
+  </div>
+</ng-template>
+<ng-template #messageTemplate>
+  <div class="section">
+    <p>{{ translationAccess + '.navigate-message' | translate }}</p>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" (click)="close()">
+    {{ 'buttons.cancel' | translate }}
+  </button>
+  <button mat-stroked-button color="primary" (click)="save()">
+    {{ 'buttons.proceed' | translate }}
+  </button>
+</ng-template>
+</div>

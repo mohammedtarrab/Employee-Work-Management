@@ -1,0 +1,39 @@
+<mat-card class="card-wrapper card-flex">
+  <mat-card-title class="w-50">{{ translationAccess + '.entry-types' | translate }}</mat-card-title>
+  <button
+    mat-stroked-button
+    color="yellow"
+    class="card-heading-icon"
+    *ngIf="!checkEdit()"
+    matTooltipPosition="above"
+    [matTooltip]="!overTime.isTimeManager() ? ('permission-needed' | translate) : null"
+    [ngClass]="{ 'custom-disabled-button': !overTime.isTimeManager() }"
+    (click)="openEdit()">
+    <mat-icon svgIcon="edit_list"></mat-icon>
+  </button>
+  <mat-card-content class="entry-type-container">
+    <div class="grid-header grid-border-btm">
+      <div class="mat-custom-caption">
+        {{ translationAccess + '.project-name' | translate }}
+      </div>
+      <div class="mat-custom-caption">
+        {{ translationAccess + '.break-type' | translate }}
+      </div>
+    </div>
+    <div class="entry-grid" *ngIf="!checkEdit()">
+      <div class="entry-content">
+        <ng-container *ngFor="let entry of getEntries()">
+          <p *ngIf="entry?.type === 1">{{ entry?.name }}</p>
+        </ng-container>
+      </div>
+      <div class="entry-content">
+        <ng-container *ngFor="let entry of getEntries()">
+          <p *ngIf="entry?.type === 2">{{ entry?.name }}</p>
+        </ng-container>
+      </div>
+    </div>
+    <ng-container *ngIf="checkEdit()">
+      <m4-entry-type-edit-section></m4-entry-type-edit-section>
+    </ng-container>
+  </mat-card-content>
+</mat-card>

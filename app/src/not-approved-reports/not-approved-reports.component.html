@@ -1,0 +1,31 @@
+<mat-drawer-container hasBackdrop="true">
+  <mat-drawer #drawer mode="over" position="end">
+    <!-- <app-filter-table
+      [drawer]="drawer"
+      [fields]="listOfInputs"
+      [gridOptions]="gridOptions"
+      [service]="getMonthReports"
+      [accessTranslation]="accessTranslation"
+      (paginationConfig)="handlePage($event)"
+      [action]="'not-approved-report'"></app-filter-table> -->
+  </mat-drawer>
+
+  <div class="head">
+    <app-datepicker [month]="true" [day]="false" (newDate)="handleQuery($event)"></app-datepicker>
+    <button mat-stroked-button color="primary" class="btn-icon filter" (click)="openFilter()">
+      <mat-icon svgIcon="filter" class="mr-05"></mat-icon>
+      {{ 'filter.title' | translate }}
+    </button>
+  </div>
+  <ag-grid-angular
+    class="ag-theme-balham list-grid"
+    style="width: 100%; height: 400px"
+    [suppressPaginationPanel]="true"
+    [gridOptions]="gridOptions"
+    [rowHeight]="50">
+  </ag-grid-angular>
+  <app-grid-paginate
+    [action]="'not-approved-report'"
+    [paginationConfig]="paginationConfig"
+    [gridOptions]="gridOptions"></app-grid-paginate>
+</mat-drawer-container>

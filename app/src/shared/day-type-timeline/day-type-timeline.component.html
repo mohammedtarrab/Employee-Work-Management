@@ -1,0 +1,24 @@
+<div class="day-type-timeline">
+  <div class="timeline-wrapper">
+    <div
+      class="timeline-container"
+      [style.borderColor]="timelineForm.get('color')?.value"
+      [attr.data-startHour]="convertNumberToTime(overTime.day_start)"
+      [attr.data-endHour]="convertNumberToTime(overTime.day_end)">
+      <div
+        *ngFor="let workTimeType of dayTimeLineConfig?.work_time_type"
+        class="custom-entry"
+        [ngClass]="{ editable: !this.timelineForm.get('editMode').value }">
+        <ngx-slider
+          [(value)]="workTimeType.starts_at"
+          [id]="workTimeType?.id"
+          [(highValue)]="workTimeType.ends_at"
+          [options]="workTimeTypeOptions(workTimeType)"
+          (userChangeStart)="onUserChangeStart($event)"
+          (userChangeEnd)="onUserChangeEnd($event)">
+          >
+        </ngx-slider>
+      </div>
+    </div>
+   </div>
+</div>

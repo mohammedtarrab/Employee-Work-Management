@@ -1,0 +1,67 @@
+<div [formGroup]="dayReportForm" *ngIf="fillSetting && fillSetting.overTimeSetting && dayReportForm">
+  <div class="grid">
+    <app-report-time-date
+      formGroupName="report_time_date"
+      class="time-date card"
+      [report]="fillSetting"
+      [attendanceControl]="attendanceControl()"
+      [ngClass]="{ 'disable-card': checkIfDisabled() }"
+      [disableCard]="checkIfDisabled()"
+      (click)="checkIfDisabled($event)">
+    </app-report-time-date>
+    <!-- Start Report Details -->
+    <app-report-types
+      formGroupName="report_types"
+      class="types card"
+      [detailsForm]="getFormGroup('report_types')"
+      [dayTypes]="dayTypes"
+      [dayType]="dayType"
+      [attendanceTypes]="attendanceTypes"
+      [selectedDayTypeId]="fillSetting?.workInstruction?.dayType?.id"
+      [needWorkInstruction]="fillSetting?.report_types?.need_work_instruction">
+    </app-report-types>
+    <!-- End Report Details -->
+    <app-report-notes formGroupName="report_notes" class="notes card"> </app-report-notes>
+    <app-report-details
+      formGroupName="report_entries"
+      class="details"
+      [dayTimeLineConfig]="fillSetting?.overTimeSetting?.over_time_setting"
+      [settingOptions]="fillSetting?.workInstruction"
+      [entryTypes]="entryTypes"
+      [dayTypes]="dayTypes"></app-report-details>
+  </div>
+  <div class="action-row">
+    <button mat-stroked-button color="accent" (click)="backToCalender()">
+      {{ 'buttons.cancel' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      color="accent"
+      (click)="temporarySaveReport()"
+      [disabled]="fillSetting.is_real_save === 1">
+      {{ 'buttons.save' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      color="primary"
+      (click)="realSaveReport()"
+      [matTooltip]="
+        checkAttendanceStatusIfHoliday()
+          ? null
+          : getAttendanceStatus().value && !checkIfDisabled()
+            ? getFieldValue('edit_arrival') === null
+              ? (translationAccess + '.set-arrival-departure-first' | translate)
+              : getFieldValue('edit_arrival') !== null && getFieldValue('edit_departure') == null
+                ? (translationAccess + '.set-departure-first' | translate)
+                : null
+            : ''
+      "
+      [style.opacity]="
+        (!checkIfDisabled() && checkTimesValue() && !checkAttendanceStatusIfHoliday()) || checkDepartureTime()
+          ? '0.5'
+          : '1'
+      ">
+      {{ 'buttons.complete' | translate }}
+    </button>
+  </div>
+</div>

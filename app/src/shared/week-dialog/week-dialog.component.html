@@ -1,0 +1,77 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [sectionTemplate]="[gridTemplate]"
+  [centralizeFooter]="true"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"></app-custom-dialog>
+
+<div class="dialog">
+  <ng-template #headerTemplate>
+    <div class="header">
+      <h3>{{ employeeData?.date?.month | dateTranslate: 'en':true }}</h3>
+      <p>
+        {{
+          (employeeData?.date?.from | dateNoYear: transChild.currentLang) +
+            ' ~ ' +
+            (employeeData?.date?.to | dateNoYear: transChild.currentLang)
+        }}
+      </p>
+    </div>
+  </ng-template>
+  <ng-template #gridTemplate>
+    <div class="grid-content">
+      <div class="mat-typography">
+        <h3>
+          {{ accessTranslation + '.job-title' | translate }}: <span>{{ employeeData?.job_title?.name }}</span>
+        </h3>
+        <h3>
+          {{ accessTranslation + '.employee-name' | translate }}:
+          <span>{{ employeeData | nameJapan }}</span>
+        </h3>
+      </div>
+    </div>
+    <ag-grid-angular
+      *ngIf="monthReportView === 'table'"
+      class="ag-theme-balham grid-style list-grid"
+      [gridOptions]="gridOptions"
+      [rowHeight]="40"
+      (gridReady)="gridReady($event)">
+    </ag-grid-angular>
+    <div class="tasks" *ngIf="monthReportView === 'chart'">
+      <app-month-entries-timeline
+        [fromWeek]="true"
+        [id]="data.id"
+        [rangeDate]="data.paginationConfig"></app-month-entries-timeline>
+    </div>
+    <div class="summary" *ngIf="monthReportView === 'summary'">
+      <app-summary-viewer [fromWeek]="true" [id]="data.id" [rangeDate]="data.paginationConfig"></app-summary-viewer>
+    </div>
+  </ng-template>
+  <div class="dialog-footer">
+    <ng-template #footerTemplate>
+      <div class="controls-btn" *ngIf="!data.showFooter">
+        <button
+          class="month-report-btn"
+          [ngClass]="{ active: monthReportView === 'summary' }"
+          (click)="monthReportView = 'summary'">
+          <span> {{ 'buttons.summary' | translate }} </span>
+          <mat-icon class="svg-icon"> bar_chart </mat-icon>
+        </button>
+        <button
+          class="month-report-btn"
+          [ngClass]="{ active: monthReportView === 'chart' }"
+          (click)="monthReportView = 'chart'">
+          <span> {{ 'buttons.chart' | translate }} </span>
+          <mat-icon class="svg-icon"> table_chart </mat-icon>
+        </button>
+        <button
+          class="tasks-btn"
+          [ngClass]="{ active: monthReportView === 'table' }"
+          (click)="monthReportView = 'table'">
+          <span> {{ 'buttons.table' | translate }} </span>
+          <mat-icon class="svg-icon" svgIcon="task_icon"></mat-icon>
+        </button>
+      </div>
+    </ng-template>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+<div class="card-wrapper entry-time-line-wrapper">
+  <p class="mat-body-1 card-title">{{ translationAccess + '.business-details-title' | translate }}</p>
+  <div class="wrapper">
+    <m4-entries-table
+      [formGroup]="form"
+      [entryTypes]="entryTypes"
+      [timesForm]="timesForm"
+      [settingOptions]="settingOptions"
+      [dayTimeLineConfig]="dayTimeLineConfig"></m4-entries-table>
+    <app-entry-timeline
+      [formGroup]="form"
+      [entryTypes]="entryTypes"
+      [dayTypes]="dayTypes"
+      [dayTimeLineConfig]="dayTimeLineConfig"
+      [timesForm]="timesForm"
+      [typesForm]="typesForm"
+      [settingOptions]="settingOptions">
+    </app-entry-timeline>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+<div class="card-wrapper" [formGroup]="form">
+  <p class="mat-body-1 card-title">{{ translationAccess + '.notes-title' | translate }}</p>
+  <mat-form-field appearance="outline" class="custom-textarea textarea">
+    <textarea
+      matInput
+      rows="15"
+      formControlName="note"
+      [placeholder]="translationAccess + '.enter-notes' | translate"></textarea>
+    <mat-error><app-error-viewer [control]="form.get('note')"></app-error-viewer></mat-error>
+  </mat-form-field>
+</div>

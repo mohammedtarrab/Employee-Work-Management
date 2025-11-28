@@ -1,0 +1,122 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true">
+</app-custom-dialog>
+
+<div class="mat-typography">
+  <ng-template #headerTemplate>
+    <p *ngIf="data.timeSlotIndex === null">{{ m4translationAccess + '.enter-entry-details' | translate }}</p>
+    <p *ngIf="data.timeSlotIndex !== null">{{ m4translationAccess + '.edit-entry-details' | translate }}</p>
+  </ng-template>
+
+  <ng-template #section>
+    <div [formGroup]="timeSlotForm" class="form-wrapper">
+      <div class="entry-type-section mb-1">
+        <p class="mat-typography">{{ m4translationAccess + '.entry-type' | translate }}</p>
+        <div>
+          <mat-radio-group formControlName="model" class="enum" (change)="reset($event)">
+            <mat-radio-button color="primary" [value]="'project'">
+              <span class="accent">{{ m4translationAccess + '.projects' | translate }}</span>
+            </mat-radio-button>
+            <mat-radio-button color="primary" [value]="'break'">
+              <span class="accent">{{ m4translationAccess + '.breaks' | translate }}</span>
+            </mat-radio-button>
+          </mat-radio-group>
+        </div>
+      </div>
+      <ng-container *ngIf="timeSlotForm.controls['model']?.value === 'project'">
+        <mat-form-field appearance="outline" class="mb-1">
+          <mat-label>{{ m4translationAccess + '.project-type' | translate }}</mat-label>
+          <mat-select
+            formControlName="project_type"
+            #projectType
+            matNativeControl
+            md-container-class="mySelect"
+            panelClass="dropDown-overlay"
+            (selectionChange)="projectTypeChange($event)">
+            <mat-option
+              *ngFor="
+                let type of [
+                  { name: 'my-projects', value: 0 },
+                  { name: 'other-projects', value: 1 }
+                ]
+              "
+              [value]="type.value">
+              {{ m4translationAccess + '.' + type.name | translate }}
+            </mat-option>
+          </mat-select>
+          <mat-error>
+            <app-error-viewer [control]="timeSlotForm.get('project_type')"> </app-error-viewer>
+          </mat-error>
+        </mat-form-field>
+
+        <dropdown-search
+          [disabled]="projectType.value === 0 || projectType.value === 1 ? false : true"
+          class="mb-1"
+          [required]="true"
+          style="width: 100%"
+          [fControl]="timeSlotForm.get('model_id')"
+          [value]="timeSlotForm.get('model_id')?.value"
+          name="project-name"
+          apiEndpoint="project-management/projects-for-employee"
+          [queryParams]="[
+            { name: 'other', value: projectType.value },
+            { name: 'ex_id', value: timeSlotForm.get('model_id')?.value }
+          ]"
+          [selectedItem]="timeSlotForm?.get('model_object')?.value"
+          [accessTranslation]="translationAccess"
+          (optionSelected)="onSelectOption($event, 'project')"></dropdown-search>
+      </ng-container>
+
+      <dropdown-search
+        *ngIf="timeSlotForm.controls['model']?.value === 'break'"
+        class="mb-1"
+        [required]="true"
+        style="width: 100%"
+        [fControl]="timeSlotForm.get('model_id')"
+        [value]="timeSlotForm.get('model_id')?.value"
+        name="break-name"
+        apiEndpoint="employee-time/break-type"
+        [accessTranslation]="m4translationAccess"
+        [queryParams]="[{ name: 'ex_id', value: timeSlotForm.get('model_id')?.value }]"
+        [selectedItem]="timeSlotForm?.get('model_object')?.value"
+        (optionSelected)="onSelectOption($event, 'break')"></dropdown-search>
+
+      <app-time-picker-drop
+        [valueControl]="getControl('starts_at')"
+        [v]="getControl('starts_at').value"
+        [endControl]="getControl('ends_at')"
+        [min]="data.unAvailableTimes[0].ends_at"
+        [max]="data.unAvailableTimes[1].starts_at"
+        [slot]="data.config.slot_time"
+        [fieldName]="translationAccess + '.from'">
+      </app-time-picker-drop>
+
+      <app-time-picker-drop
+        [valueControl]="getControl('ends_at')"
+        [v]="getControl('ends_at').value"
+        [startControl]="getControl('starts_at')"
+        [min]="data.unAvailableTimes[0].ends_at"
+        [max]="data.unAvailableTimes[1].starts_at"
+        [slot]="data.config.slot_time"
+        [fieldName]="translationAccess + '.to'">
+      </app-time-picker-drop>
+      <!-- <mat-error *ngIf="!checkIfValid()" class="custom-mat-error">
+        {{ 'input-validation.invalid-range' | translate }}
+      </mat-error> -->
+    </div>
+  </ng-template>
+
+  <ng-template #footerTemplate>
+    <button mat-stroked-button color="accent" (click)="closeDialog()">{{ 'buttons.cancel' | translate }}</button>
+    <button
+      mat-stroked-button
+      [color]="timeSlotForm.invalid ? 'accent' : 'primary'"
+      [disabled]="timeSlotForm.invalid"
+      (click)="saveTimeSlot()">
+      {{ 'buttons.save' | translate }}
+    </button>
+  </ng-template>
+</div>

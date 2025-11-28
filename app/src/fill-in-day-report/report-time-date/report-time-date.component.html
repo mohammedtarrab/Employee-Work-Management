@@ -1,0 +1,81 @@
+<div class="card-wrapper">
+  <p class="mat-body-1 card-title">
+    {{ translationAccess + '.report-time-date-title' | translate }}
+  </p>
+  <mat-card-content>
+    <ng-container [formGroup]="timeDateForm">
+      <div class="time-container">
+        <span class="mat-display-1">{{ translationAccess + '.date' | translate }} </span>
+        <span class="mat-display-2">{{ currentDate | dateNoYear: translate.currentLang }}</span>
+      </div>
+      <form class="time-picker-wrapper" novalidate>
+        <div class="arrival-time-content">
+          <app-time-picker-drop
+            class="time-picker"
+            [disabled]="
+              (this.attendanceTime &&
+                this.attendanceTime.is_today === true &&
+                this.attendanceTime?.actual_arrival === null) ||
+              disableCard
+            "
+            tooltip
+            [tooltipContent]="
+              this.attendanceTime &&
+              this.attendanceTime?.actual_arrival === null &&
+              this.attendanceTime.is_today === true
+                ? ('tooltip.set-actual-arrival-first' | translate)
+                : ''
+            "
+            [min]="workInstructions.starts_at"
+            [max]="workInstructions.ends_at"
+            [slot]="timeStep"
+            [fieldName]="translationAccess + '.arrival'"
+            [valueControl]="geTimeDateControl('edit_arrival')"
+            [v]="getTimeDateValue('edit_arrival')"></app-time-picker-drop>
+          <ng-container *ngIf="getTimeDateValue('actual_arrival')">
+            <div class="real-arrival mt-05 mat-body-2">
+              <div>{{ getTimeDateValue('actual_arrival') | floatToTime }}</div>
+            </div>
+          </ng-container>
+        </div>
+        <div class="departure-time-content">
+          <app-time-picker-drop
+            class="time-picker"
+            [min]="workInstructions.starts_at + timeStep"
+            [max]="workInstructions.ends_at"
+            [slot]="timeStep"
+            [fieldName]="translationAccess + '.departure'"
+            [valueControl]="geTimeDateControl('edit_departure')"
+            [v]="getTimeDateValue('edit_departure')"
+            [disabled]="
+              checkIfDeparture() ||
+              (this.attendanceTime &&
+                this.attendanceTime?.actual_departure === null &&
+                this.attendanceTime.is_today === true) ||
+              disableCard
+            "
+            tooltip
+            [tooltipContent]="
+              this.attendanceTime &&
+              this.attendanceTime?.actual_departure === null &&
+              this.attendanceTime.is_today === true
+                ? ('tooltip.set-actual-departure-first' | translate)
+                : ''
+            ">
+          </app-time-picker-drop>
+          <ng-container *ngIf="getTimeDateValue('actual_departure')">
+            <div class="real-arrival mt-05 mat-body-2">
+              <div>{{ getTimeDateValue('actual_departure') | floatToTime }}</div>
+            </div>
+          </ng-container>
+        </div>
+        <span *ngIf="invalidTime && !departureBug" style="color: var(--errorColor)">{{
+          translationAccess + '.invalid-action' | translate
+        }}</span>
+        <span *ngIf="departureBug" style="color: var(--errorColor)">{{
+          translationAccess + '.departure-bug' | translate
+        }}</span>
+      </form>
+    </ng-container>
+  </mat-card-content>
+</div>

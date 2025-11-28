@@ -1,0 +1,24 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [messageTemplate]="section"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"
+  [dialogRef]="dialogRef"></app-custom-dialog>
+
+<ng-template #headerTemplate>
+  <p class="mat-display-1">{{ data.translate + '.change-attendance-status' | translate }}</p>
+</ng-template>
+<ng-template #section>
+  <div class="mat-typography">
+    <p *ngIf="data.attValue"> {{ data.translate +'.do-you-want-to-change-attendance-status' | translate }}</p>
+    <p *ngIf="!data.attValue" >
+      {{ data.translate + ".this-action-will-complete-the-day-report" | translate }}
+    </p>
+  </div>
+</ng-template>
+<ng-template #footerTemplate>
+  <button mat-stroked-button color="accent" class="bg-white" (click)="cancel()">
+    {{ 'buttons.cancel' | translate }}
+  </button>
+  <button mat-stroked-button color="primary" class="bg-white" (click)="save()">{{ 'buttons.save' | translate }}</button>
+</ng-template>

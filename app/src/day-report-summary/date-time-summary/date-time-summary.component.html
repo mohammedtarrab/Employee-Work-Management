@@ -1,0 +1,33 @@
+<div class="wrapper">
+  <p class="mat-body-1 card-title time-title">
+    {{ accessTranslation + '.date-time' | translate }}
+    &nbsp;
+    {{ fullData.from | dateNoYear: translate.currentLang }} ~ {{ fullData.to | dateNoYear: translate.currentLang }}
+  </p>
+  <div class="mat-display-2">
+    <span>{{ accessTranslation + '.date' | translate }}</span>
+    <span> {{ dayReport.date | dateNoYear: translate.currentLang }} </span>
+  </div>
+  <div class="mat-display-2">
+    <span>{{ accessTranslation + '.arrival' | translate }}</span>
+    <span>
+      {{ timeDate.edit_arrival | floatToTime }}
+      <br *ngIf="timeDate.edit_arrival" />
+      <span *ngIf="timeDate.actual_arrival">
+        ({{ (accessTranslation + '.actual' | translate) + ':' }} {{ timeDate.actual_arrival | floatToTime }})
+      </span>
+      <!-- <span *ngIf="!timeDate.actual_arrival">Late</span> -->
+    </span>
+  </div>
+  <div class="mat-display-2" style="border-bottom: none">
+    <span>{{ accessTranslation + '.departure' | translate }}</span>
+    <span>
+      {{ timeDate.edit_departure | floatToTime }}
+      <br *ngIf="timeDate.edit_departure" />
+      <span *ngIf="timeDate.actual_departure">
+        ({{ (accessTranslation + '.actual' | translate) + ':' }} {{ timeDate.actual_departure | floatToTime }})
+      </span>
+      <!-- <span *ngIf="!timeDate.actual_departure">Late</span> -->
+    </span>
+  </div>
+</div>

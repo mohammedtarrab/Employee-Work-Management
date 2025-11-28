@@ -1,0 +1,33 @@
+<!-- Table tab for Annual -->
+<mat-drawer-container>
+  <mat-drawer #drawer position="end">
+    <app-filter-table
+      [drawer]="drawer"
+      [fields]="listOfInput"
+      [gridOptions]="gridOptions"
+      [accessTranslation]="accessTranslation"
+      (paginationConfig)="updateFilter($event)"
+      [outFilter]="true">
+    </app-filter-table>
+  </mat-drawer>
+
+  <div class="grid-header-section" style="display: flex; margin-bottom: 0.5rem">
+    <button
+      mat-stroked-button
+      color="primary"
+      class="search-btn btn-icon bg-white"
+      (click)="drawer.toggle()"
+      [matTooltipPosition]="'right'"
+      [matTooltip]="'tooltip.select-how-to-filter-the-table' | translate">
+      <mat-icon svgIcon="filter"></mat-icon>
+      {{ 'filter.title' | translate }}
+    </button>
+  </div>
+  <ag-grid-angular
+    class="ag-theme-balham grid-style"
+    [gridOptions]="gridOptions"
+    [rowHeight]="50"
+    [suppressPaginationPanel]="true"
+    (gridReady)="gridReady($event)">
+  </ag-grid-angular>
+</mat-drawer-container>

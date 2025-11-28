@@ -1,0 +1,129 @@
+<app-custom-dialog
+  [headerTemplate]="headerTemplate"
+  [sectionTemplate]="[gridTemplate]"
+  [footerTemplate]="footerTemplate"
+  [hideClose]="true"
+  [centralizeFooter]="true"></app-custom-dialog>
+
+<div class="dialog">
+  <ng-template #headerTemplate>
+    <div class="header">
+      <h3>{{ employeeData?.date?.to | dateTranslate: transChild.currentLang : true }}</h3>
+      <p>
+        {{
+          (employeeData?.date.from | dateNoYear: transChild.currentLang) +
+            ' ~ ' +
+            (employeeData?.date.to | dateNoYear: transChild.currentLang)
+        }}
+      </p>
+    </div>
+  </ng-template>
+  <ng-template #gridTemplate>
+    <div class="grid-content">
+      <div class="mat-typography">
+        <h3>
+          {{ accessTranslation + '.job-title' | translate }}: <span>{{ employeeData?.jobTitle }}</span>
+        </h3>
+        <h3>
+          {{ accessTranslation + '.employee-name' | translate }}:
+          <span>{{ employeeData | nameJapan }}</span>
+        </h3>
+      </div>
+      <div class="grid-details">
+        <h3>{{ accessTranslation + '.status' | translate }}</h3>
+        <div class="status-wrapper">
+          <div *ngFor="let status of employeeData?.status; let last = last; let i = index">
+            <ng-container *ngIf="hasPermission">
+              <ng-container *ngIf="!last">
+                <ng-container *ngIf="!status?.id">
+                  <mat-icon svgIcon="user" class="user-unchecked"></mat-icon>
+                  <span class="mat-display-2">
+                    <button class="confirm-btn" (click)="confirm(i + 1)" *ngIf="!approved() && isSupervisor()">
+                      {{ accessTranslation + '.confirm' | translate }}
+                    </button>
+                  </span>
+                </ng-container>
+
+                <ng-container *ngIf="status?.id">
+                  <mat-icon svgIcon="supervisor_check"></mat-icon>
+                  <span class="mat-display-2">
+                    <button
+                      class="confirm-btn br"
+                      (click)="unConfirm(i + 1, status?.user_id, status?.id)"
+                      *ngIf="!approved()">
+                      {{ status | nameJapan }}
+                    </button>
+                    <div class="confirm-show br" [matTooltip]="status | nameJapan" *ngIf="approved()">
+                      {{ status | nameJapan }}
+                    </div>
+                  </span>
+                </ng-container>
+              </ng-container>
+              <ng-container *ngIf="last">
+                <ng-container *ngIf="!status?.id">
+                  <mat-icon svgIcon="user"></mat-icon>
+                  <span class="mat-display-2">
+                    <button class="approve-btn" *ngIf="isManager()" (click)="approve()">
+                      {{ accessTranslation + '.approve' | translate }}
+                    </button>
+                  </span>
+                </ng-container>
+                <ng-container *ngIf="status?.id">
+                  <mat-icon svgIcon="admin_check"></mat-icon>
+                  <span class="mat-display-2 user-name-show">
+                    <div class="approve-show" [matTooltip]="status | nameJapan">{{ status | nameJapan }}</div>
+                  </span>
+                </ng-container>
+              </ng-container>
+            </ng-container>
+            <ng-container *ngIf="!hasPermission">
+              <mat-icon svgIcon="user" *ngIf="!status?.id"></mat-icon>
+              <mat-icon svgIcon="admin_check" *ngIf="status?.id && last"></mat-icon>
+              <mat-icon svgIcon="supervisor_check" *ngIf="status?.id && !last"></mat-icon>
+              <span class="mat-display-2 user-name-show" *ngIf="!last">
+                <div class="confirm-show">{{ status | nameJapan }}</div>
+              </span>
+              <span class="mat-display-2 user-name-show" *ngIf="last">
+                <div class="approve-show">{{ status | nameJapan }}</div>
+              </span>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ag-grid-angular
+      *ngIf="monthReportView === 'table'"
+      class="ag-theme-balham grid-style list-grid"
+      [gridOptions]="gridOptions"
+      [rowHeight]="40"
+      (gridReady)="gridReady($event)">
+    </ag-grid-angular>
+    <div class="tasks" *ngIf="monthReportView === 'chart'">
+      <app-month-entries-timeline [id]="data.id"></app-month-entries-timeline>
+    </div>
+    <div class="summary" *ngIf="monthReportView === 'summary'">
+      <app-summary-viewer [id]="data.id" [rangeDate]="data.paginationConfig"></app-summary-viewer>
+    </div>
+  </ng-template>
+  <div class="dialog-footer">
+    <ng-template #footerTemplate>
+      <div class="controls-btn" *ngIf="!data.showFooter">
+        <button [ngClass]="{ active: monthReportView === 'summary' }" (click)="monthReportView = 'summary'">
+          <span> {{ 'buttons.summary' | translate }} </span>
+          <mat-icon class="svg-icon"> bar_chart </mat-icon>
+        </button>
+        <button [ngClass]="{ active: monthReportView === 'chart' }" (click)="monthReportView = 'chart'">
+          <span> {{ 'buttons.chart' | translate }} </span>
+          <mat-icon class="svg-icon"> table_chart </mat-icon>
+        </button>
+        <button
+          class="tasks-btn"
+          [ngClass]="{ active: monthReportView === 'table' }"
+          (click)="monthReportView = 'table'">
+          <span> {{ 'buttons.table' | translate }} </span>
+          <mat-icon svgIcon="task_icon"></mat-icon>
+        </button>
+      </div>
+    </ng-template>
+  </div>
+</div>

@@ -1,0 +1,65 @@
+<button
+  mat-stroked-button
+  color="save"
+  class="card-heading-icon"
+  [disabled]="datesSettingsForm.invalid"
+  (click)="save()">
+  <mat-icon svgIcon="save"></mat-icon>
+</button>
+
+<button mat-stroked-button color="gray" class="card-heading-icon offset" (click)="overTime.closeEditMode()">
+  <mat-icon svgIcon="close"></mat-icon>
+</button>
+
+<form [formGroup]="datesSettingsForm" class="dates-form">
+  <app-time-picker-drop
+    class="picker"
+    [min]="0"
+    [max]="23"
+    [slot]="1"
+    [fieldName]="translationAccess + '.work-start-time'"
+    [valueControl]="getController('day_start')"></app-time-picker-drop>
+
+  <mat-form-field appearance="outline" class="m4-mb-15">
+    <mat-label> {{ translationAccess + '.slot-time' | translate }}</mat-label>
+    <mat-select
+      formControlName="slot_time"
+      disableOptionCentering
+      md-container-class="mySelect"
+      panelClass="dropDown-overlay">
+      <mat-option *ngFor="let slot of overTime.slots" [value]="+slot.real">{{ slot.show }}</mat-option>
+    </mat-select>
+    <mat-error><app-error-viewer [control]="getController('slot_time')"></app-error-viewer></mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="m4-mb-15">
+    <mat-label> {{ translationAccess + '.work-step' | translate }}</mat-label>
+    <mat-select
+      formControlName="work_step"
+      disableOptionCentering
+      md-container-class="mySelect"
+      panelClass="dropDown-overlay">
+      <mat-option *ngFor="let workStep of overTime.workSteps" [value]="+workStep.real">{{ workStep.show }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="m4-mb-15">
+    <mat-label>{{ translationAccess + '.attendance-step' | translate }}</mat-label>
+    <mat-select formControlName="attendance_step">
+      <mat-option [value]="step.real" *ngFor="let step of overTime.attendanceSteps"> {{ step.show }} </mat-option>
+    </mat-select>
+    <mat-error>
+      <app-error-viewer [control]="getController('attendance_step')"></app-error-viewer>
+    </mat-error>
+  </mat-form-field>
+
+  <div class="data-row mat-typography">
+    <span class="mat-custom-caption">{{ translationAccess + '.month-ends-day' | translate }}</span>
+    <span>{{ (overTime.month_end_day || '') + ('symbols.day' | translate) }}</span>
+  </div>
+
+  <div class="data-row mat-typography">
+    <span class="mat-custom-caption">{{ translationAccess + '.year-ends-month' | translate }}</span>
+    <span>{{ (overTime.year_end_month || '') + ('symbols.month' | translate) }}</span>
+  </div>
+</form>

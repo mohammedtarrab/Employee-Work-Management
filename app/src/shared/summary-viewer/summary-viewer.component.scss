@@ -1,0 +1,28 @@
+.charts {
+  display: flex;
+  justify-content: space-between;
+
+  section.chart {
+    width: 48%;
+  }
+}
+
+.title {
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--accentColor);
+}
+
+.summary-data {
+  gap: 5rem;
+
+  //  margin: 2rem 0;
+  section {
+    width: 250px;
+
+    &>div.d-flex {
+      // justify-content: space-between;
+      margin: 1rem 0;
+    }
+  }
+}

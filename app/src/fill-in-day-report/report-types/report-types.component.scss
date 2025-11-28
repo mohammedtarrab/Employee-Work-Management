@@ -1,0 +1,78 @@
+::ng-deep {
+  mat-radio-button.attendance-status {
+    margin-bottom: 10px !important;
+  }
+}
+
+.card-title {
+  font-weight: 700;
+  color: var(--headline-color);
+}
+
+.single-grid {
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+}
+
+.holiday-part {
+  padding-left: 0.8rem;
+}
+
+.group-wrapper {
+  display: flex;
+  flex-direction: column;
+  row-gap: 14px;
+}
+
+.grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+}
+
+.mat-display-2 {
+  letter-spacing: 2px;
+  color: #157160;
+  width: 180px;
+}
+
+.g1 {
+  grid-column: 1 / 5;
+  padding-left: 0.8rem;
+  padding-right: 2.1rem;
+  // display: flex;
+  // flex-direction: column;
+  row-gap: 1rem;
+  margin-top: 0.6rem;
+}
+
+.g2 {
+  grid-column: 5 / 8;
+  // display: flex;
+  // flex-direction: column;
+  row-gap: 1rem;
+  margin-top: 0.5rem;
+  padding-top: 3px;
+}
+
+.g3 {
+  grid-column: 9 / 12;
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+  margin-top: 0.5rem;
+}
+.g4 {
+  grid-column: 13 / -1;
+}
+.mat-body-2 {
+  display: block !important;
+  white-space: normal;
+  max-width: 150px;
+}
+::ng-deep {
+  .gray-checkbox .mat-checkbox-inner-container {
+    filter: grayscale(1);
+  }
+}

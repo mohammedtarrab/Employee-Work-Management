@@ -1,0 +1,74 @@
+<button mat-stroked-button color="save" class="card-heading-icon" [disabled]="entryForm.invalid" (click)="save()">
+  <mat-icon svgIcon="save"></mat-icon>
+</button>
+<button mat-stroked-button color="gray" class="card-heading-icon offset" (click)="overTime.closeEditMode()">
+  <mat-icon svgIcon="close"></mat-icon>
+</button>
+
+<div class="entry-grid" [formGroup]="entryForm">
+  <ng-container formArrayName="entryTypes">
+    <div class="entry-content entry-grid-edit" #projectName>
+      <ng-container *ngFor="let entry of Entries().controls; let i = index" [formGroupName]="i">
+        <div *ngIf="checkType(entry) === 1">
+          <div>
+            <mat-form-field type="text" appearance="outline">
+              <input matInput formControlName="name" autocomplete="off" (keydown)="applyType()" />
+              <span matSuffix class="suffix-del">
+                <button
+                  mat-icon-button
+                  type="button"
+                  matTooltipPosition="above"
+                  [matTooltip]="entry.get('is_used')?.value ? ('prevent-delete' | translate) : null"
+                  [ngClass]="{ 'custom-disabled-button': entry.get('is_used')?.value }"
+                  (click)="deleteEntry(entry, i)">
+                  <mat-icon svgIcon="delete"></mat-icon>
+                </button>
+              </span>
+              <mat-error
+                ><app-error-viewer [control]="getControl(i, 'name')" [maxLength]="50"></app-error-viewer
+              ></mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+
+    <div class="entry-content entry-grid-edit" #breakName>
+      <ng-container *ngFor="let entry of Entries().controls; let i = index" [formGroupName]="i">
+        <div *ngIf="checkType(entry) === 2">
+          <div>
+            <mat-form-field type="text" appearance="outline">
+              <input matInput formControlName="name" autocomplete="off" (keydown)="applyType()" />
+              <span matSuffix class="suffix-del">
+                <button
+                  mat-icon-button
+                  type="button"
+                  matTooltipPosition="above"
+                  [matTooltip]="entry.get('is_used')?.value ? ('prevent-delete' | translate) : null"
+                  [ngClass]="{ 'custom-disabled-button': entry.get('is_used')?.value }"
+                  (click)="deleteEntry(entry, i)">
+                  <mat-icon svgIcon="delete"></mat-icon>
+                </button>
+              </span>
+              <mat-error>
+                <app-error-viewer [control]="getControl(i, 'name')" [maxLength]="50"></app-error-viewer>
+              </mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </ng-container>
+</div>
+<div class="m4-footer-flex">
+  <div>
+    <button mat-stroked-button color="save" (click)="addEntry(1)" [disabled]="entryForm.invalid">
+      <mat-icon svgIcon="add"></mat-icon>
+    </button>
+  </div>
+  <div>
+    <button mat-stroked-button color="save" (click)="addEntry(2)" [disabled]="entryForm.invalid">
+      <mat-icon svgIcon="add"></mat-icon>
+    </button>
+  </div>
+</div>

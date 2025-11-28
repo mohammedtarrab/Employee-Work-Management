@@ -1,0 +1,49 @@
+:host {
+  display: flex;
+  justify-content: center;
+}
+.entries-table {
+  display: grid;
+  row-gap: 0.3em;
+  max-width: 60%;
+  .b-bottom {
+    border-bottom: 3px solid var(--primaryColor);
+  }
+  .columns {
+    margin-left: 100px;
+    display: grid;
+    grid-template-columns: repeat(2, 300px);
+    grid-gap: 5rem;
+    span.mat-display-1 {
+      padding-bottom: 0.5rem;
+    }
+  }
+  .grid-def-column {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    .row-actions {
+      position: absolute;
+      align-items: center;
+      display: flex;
+      height: 24px;
+      .mat-icon {
+        scale: 0.7;
+      }
+    }
+    .dash-m4 {
+      font-weight: 800;
+    }
+  }
+  .business-details {
+    max-height: 230px;
+    min-height: 100px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    row-gap: 1em;
+  }
+  .add-btn {
+    justify-self: end;
+  }
+}

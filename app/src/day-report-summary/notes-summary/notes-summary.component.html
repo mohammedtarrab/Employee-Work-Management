@@ -1,0 +1,13 @@
+<div class="wrapper">
+  <p class="mat-body-1 card-title">
+    {{ accessTranslation + '.notes' | translate }}
+  </p>
+  <div class="text">
+    <p class="mat-display-2 text-ch">
+      {{ note }}
+    </p>
+    <p class="mat-display-2" *ngIf="!note" style="font-size: 12px">
+      {{ accessTranslation + '.no-notes' | translate }}
+    </p>
+  </div>
+</div>

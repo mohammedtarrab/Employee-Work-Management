@@ -1,0 +1,37 @@
+<mat-card class="card-wrapper">
+  <mat-card-title style="width: 100%">{{
+    translationAccess + '.work-instructions-settings' | translate
+  }}</mat-card-title>
+
+  <!-- <p class="mat-body-2 error-msg">{{ translationAccess + '.prevent-edit-work-settings' | translate }}</p> -->
+  <button
+    mat-stroked-button
+    color="yellow"
+    class="card-heading-icon"
+    (click)="enterEditMode()"
+    matTooltipPosition="above"
+    [matTooltip]="!overTime.isTimeManager() ? ('permission-needed' | translate) : null"
+    [ngClass]="{ 'custom-disabled-button': !overTime.isTimeManager() }"
+    *ngIf="!checkOpened()">
+    <mat-icon svgIcon="edit_list"></mat-icon>
+  </button>
+
+  <mat-card-content>
+    <ng-container *ngIf="!checkOpened()">
+      <div class="data-box">
+        <div class="data-row mat-typography">
+          <span class="mat-custom-caption">{{ translationAccess + '.start-work-instruction' | translate }}</span>
+          <span>{{ (overTime.start_work_instruction | floatToTime) || '' }}</span>
+        </div>
+
+        <div class="data-row mat-typography">
+          <span class="mat-custom-caption">{{ translationAccess + '.end-work-instruction' | translate }}</span>
+          <span>{{ (overTime.end_work_instruction | floatToTime) || '' }}</span>
+        </div>
+      </div>
+    </ng-container>
+  </mat-card-content>
+  <mat-card-content *ngIf="checkOpened()">
+    <m4-work-instructions-settings-edit-section></m4-work-instructions-settings-edit-section>
+  </mat-card-content>
+</mat-card>

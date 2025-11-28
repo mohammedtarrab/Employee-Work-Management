@@ -1,0 +1,43 @@
+<mat-card class="card-wrapper">
+  <mat-card-title>{{ translationAccess + '.work-time-types' | translate }}</mat-card-title>
+
+  <p class="mat-body-2 error-msg">{{ translationAccess + '.prevent-edit-work-time-types' | translate }}</p>
+  <button
+    mat-stroked-button
+    color="yellow"
+    class="card-heading-icon"
+    (click)="openEdit()"
+    matTooltipPosition="above"
+    [matTooltip]="!overTime.isTimeManager() ? ('permission-needed' | translate) : null"
+    [ngClass]="{ 'custom-disabled-button': !overTime.isTimeManager() }"
+    *ngIf="!checkEdit()">
+    <mat-icon svgIcon="edit_list"></mat-icon>
+  </button>
+  <mat-card-content class="overtime-margin">
+    <div *ngIf="!checkEdit()">
+      <div class="work-grid grid-border-btm" style="margin-left: 0px">
+        <div class="list-item mat-custom-caption">{{ translationAccess + '.name-id' | translate }}</div>
+        <div class="list-item mat-custom-caption">{{ translationAccess + '.work-type' | translate }}</div>
+        <div class="list-item mat-custom-caption">{{ translationAccess + '.work-time-type-title' | translate }}</div>
+        <div class="list-item mat-custom-caption">{{ translationAccess + '.extra-percentage' | translate }}</div>
+        <div class="list-item mat-custom-caption pick-color">
+          {{ translationAccess + '.color' | translate }}
+        </div>
+        <div class="list-item mat-custom-caption">{{ translationAccess + '.description' | translate }}</div>
+      </div>
+      <div class="grid-container-details">
+        <div class="work-grid" style="margin-left: 0px" *ngFor="let work of getWorkTimeTypes()">
+          <div class="list-item">{{ work?.name_id }}</div>
+          <div class="list-item">{{ getWorkType(work?.work_type) | translate }}</div>
+          <div class="list-item">{{ work?.title }}</div>
+          <div class="list-item">{{ work?.extra_percentage }}%</div>
+          <div
+            class="list-item color-pick"
+            [ngStyle]="{ 'background-color': work?.color, 'grid-column': 'span 1' }"></div>
+          <div class="list-item">{{ work?.description }}</div>
+        </div>
+      </div>
+    </div>
+    <m4-work-edit-section *ngIf="checkEdit()"></m4-work-edit-section>
+  </mat-card-content>
+</mat-card>

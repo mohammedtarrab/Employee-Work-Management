@@ -1,0 +1,34 @@
+.custom-mat-error {
+  font-size: 12px !important;
+  padding: 2px !important;
+}
+
+.form-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  ::ng-deep app-time-picker-drop {
+    display: flex;
+    flex-direction: column;
+
+    mat-form-field {
+      max-width: unset;
+    }
+  }
+}
+
+.entry-type-section {
+  display: flex;
+  flex-direction: row;
+  column-gap: 1.5em;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.enum {
+  display: flex;
+  flex-direction: row;
+  column-gap: 1em;
+  flex-wrap: wrap;
+}
